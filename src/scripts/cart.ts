@@ -1,0 +1,116 @@
+import type { CanvaVersion } from '../data/templates';
+
+export interface CartItem {
+  id: string;
+  slug: string;
+  title: string;
+  price: number;
+  originalPrice?: number;
+  slidesCount: number;
+  canvaVersion: CanvaVersion;
+  coverImage: string;
+}
+
+export interface CartUpdatedDetail {
+  items: CartItem[];
+  count: number;
+  total: number;
+}
+
+const CART_STORAGE_KEY = 'estudio_ilustrado_cart_v1';
+
+function isValidCartItem(candidate: unknown): candidate is CartItem {
+  if (!candidate || typeof candidate !== 'object') return false;
+  const obj = candidate as Record<string, unknown>;
+  return (
+    typeof obj.id === 'string' &&
+    typeof obj.slug === 'string' &&
+    typeof obj.title === 'string' &&
+    typeof obj.price === 'number' &&
+    typeof obj.slidesCount === 'number' &&
+    (obj.canvaVersion === 'Gratis' || obj.canvaVersion === 'Pro') &&
+    typeof obj.coverImage === 'string'
+  );
+}
+
+export function getCart(): CartItem[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(isValidCartItem);
+  } catch {
+    return [];
+  }
+}
+
+export function getCartSummary(items: CartItem[] = getCart()): CartUpdatedDetail {
+  const total = items.reduce((acc, item) => acc + item.price, 0);
+  return {
+    items,
+    count: items.length,
+    total,
+  };
+}
+
+function saveCart(items: CartItem[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+  } catch {
+    // Ignore storage quota errors in private browsing
+  }
+  emitCartUpdated(items);
+}
+
+export function emitCartUpdated(items: CartItem[] = getCart()): void {
+  if (typeof window === 'undefined') return;
+  const detail = getCartSummary(items);
+  window.dispatchEvent(new CustomEvent<CartUpdatedDetail>('cart:updated', { detail }));
+}
+
+export function openCartDrawer(): void {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(new CustomEvent('cart:open'));
+}
+
+export function isInCart(id: string): boolean {
+  return getCart().some((item) => item.id === id);
+}
+
+export function addToCart(
+  newItem: CartItem,
+  options: { openDrawer?: boolean } = { openDrawer: true }
+): boolean {
+  const current = getCart();
+  const exists = current.some((item) => item.id === newItem.id);
+  if (!exists) {
+    saveCart([...current, newItem]);
+  } else {
+    emitCartUpdated(current);
+  }
+  if (options.openDrawer !== false) {
+    openCartDrawer();
+  }
+  return !exists;
+}
+
+export function removeFromCart(id: string): void {
+  const next = getCart().filter((item) => item.id !== id);
+  saveCart(next);
+}
+
+export function clearCart(): void {
+  saveCart([]);
+}
+
+// Keep multiple browser tabs synchronized
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (event) => {
+    if (event.key === CART_STORAGE_KEY) {
+      emitCartUpdated();
+    }
+  });
+}

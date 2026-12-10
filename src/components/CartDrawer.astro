@@ -1,0 +1,217 @@
+---
+import { withBase } from '../utils/paths';
+
+const catalogUrl = `${withBase('/')}#catalogo`;
+const baseRoot = withBase('/').replace(/\/$/, '');
+---
+
+<div
+  id="cart-drawer-wrapper"
+  data-base-root={baseRoot}
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cart-drawer-title"
+  class="fixed inset-0 z-50 hidden justify-end"
+>
+  <div
+    id="cart-drawer-backdrop"
+    class="fixed inset-0 bg-ink/45 backdrop-blur-xs transition-opacity"
+  ></div>
+
+  <div class="relative z-10 flex h-full w-full max-w-md flex-col bg-cream border-l border-border shadow-2xl">
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-between border-b border-border bg-surface px-6 py-5">
+      <div>
+        <h2 id="cart-drawer-title" class="font-serif text-2xl font-semibold tracking-[-0.01em] text-ink">
+          Tu selección
+        </h2>
+        <p class="text-xs text-muted mt-0.5">Entrega inmediata por correo · Pago único</p>
+      </div>
+      <button
+        id="cart-drawer-close"
+        type="button"
+        aria-label="Cerrar carrito"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-cream text-ink hover:bg-cream-warm transition-colors cursor-pointer"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M5 5L15 15M15 5L5 15" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Empty Cart State -->
+    <div id="cart-empty-view" class="flex flex-1 flex-col items-center justify-center px-6 text-center">
+      <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-surface border border-border text-wine">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M6 7.5H18L19 20H5L6 7.5Z" stroke-linejoin="round" />
+          <path d="M9 7.5V6C9 4.34315 10.3431 3 12 3C13.6569 3 15 4.34315 15 6V7.5" stroke-linecap="round" />
+        </svg>
+      </div>
+      <p class="mt-4 font-serif text-2xl font-semibold text-ink">Tu carrito está vacío</p>
+      <p class="mt-1.5 text-xs sm:text-sm text-muted max-w-xs leading-relaxed">
+        Explorá nuestras plantillas ilustradas o probá primero la muestra gratuita para editar en Canva Gratis.
+      </p>
+      <a
+        id="cart-explore-link"
+        href={catalogUrl}
+        class="mt-6 inline-flex items-center justify-center rounded-xl bg-wine px-5 py-3 text-xs font-semibold text-cream hover:bg-wine-dark transition-colors"
+      >
+        Explorar catálogo
+      </a>
+    </div>
+
+    <!-- Populated Cart List -->
+    <div id="cart-items-view" class="hidden flex-1 flex-col justify-between overflow-hidden">
+      <ul id="cart-items-list" class="flex-1 overflow-y-auto divide-y divide-border px-6 py-2"></ul>
+
+      <div class="border-t border-border bg-surface p-6">
+        <div class="flex items-baseline justify-between">
+          <span class="text-sm font-medium text-muted">Subtotal digital</span>
+          <span id="cart-subtotal" class="font-serif text-2xl font-semibold text-ink">$0 USD</span>
+        </div>
+        <p class="mt-1.5 text-xs text-muted leading-relaxed">
+          Incluye PDF con link directo a Canva, guía para no diseñadores y acceso permanente sin vencimiento.
+        </p>
+
+        <button
+          id="cart-checkout-btn"
+          type="button"
+          class="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-wine px-5 py-3.5 text-sm font-semibold text-cream shadow-xs hover:bg-wine-dark transition-colors cursor-pointer"
+        >
+          <span>Continuar al pago seguro</span>
+          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <p
+          id="cart-checkout-feedback"
+          class="hidden mt-3 rounded-xl border border-border bg-cream px-3.5 py-2.5 text-center text-xs font-medium text-ink"
+        >
+          Tu pedido está listo en el carrito. En la siguiente fase conectaremos este botón directo con la pasarela de checkout.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    getCartSummary,
+    removeFromCart,
+    type CartUpdatedDetail,
+  } from '../scripts/cart';
+
+  const wrapper = document.getElementById('cart-drawer-wrapper');
+  const backdrop = document.getElementById('cart-drawer-backdrop');
+  const closeBtn = document.getElementById('cart-drawer-close');
+  const emptyView = document.getElementById('cart-empty-view');
+  const itemsView = document.getElementById('cart-items-view');
+  const itemsList = document.getElementById('cart-items-list');
+  const subtotalEl = document.getElementById('cart-subtotal');
+  const exploreLink = document.getElementById('cart-explore-link');
+  const checkoutBtn = document.getElementById('cart-checkout-btn');
+  const checkoutFeedback = document.getElementById('cart-checkout-feedback');
+
+  const baseRoot = wrapper?.dataset.baseRoot ?? '';
+
+  function openDrawer() {
+    if (!wrapper) return;
+    wrapper.classList.remove('hidden');
+    wrapper.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    if (!wrapper) return;
+    wrapper.classList.add('hidden');
+    wrapper.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  function escapeHtml(text: string): string {
+    return text
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderCartState(detail: CartUpdatedDetail) {
+    const isEmpty = detail.count === 0;
+    emptyView?.classList.toggle('hidden', !isEmpty);
+    emptyView?.classList.toggle('flex', isEmpty);
+    itemsView?.classList.toggle('hidden', isEmpty);
+    itemsView?.classList.toggle('flex', !isEmpty);
+    checkoutFeedback?.classList.add('hidden');
+
+    if (!isEmpty && itemsList && subtotalEl) {
+      itemsList.innerHTML = detail.items
+        .map((item) => {
+          const itemHref = `${baseRoot}/plantillas/${encodeURIComponent(item.slug)}`;
+          const safeTitle = escapeHtml(item.title);
+          return `
+            <li class="flex items-center gap-3.5 py-4">
+              <a href="${itemHref}" class="shrink-0 overflow-hidden rounded-xl border border-border bg-surface">
+                <img src="${escapeHtml(item.coverImage)}" alt="${safeTitle}" class="h-15 w-20 object-cover" />
+              </a>
+              <div class="min-w-0 flex-1">
+                <a href="${itemHref}" class="block truncate font-serif text-base font-semibold text-ink hover:text-wine transition-colors">
+                  ${safeTitle}
+                </a>
+                <p class="text-xs text-muted">${item.slidesCount} diseños · Canva ${escapeHtml(item.canvaVersion)}</p>
+                <div class="mt-1 flex items-baseline gap-1.5">
+                  <span class="text-xs font-semibold text-ink">$${item.price} USD</span>
+                  ${
+                    typeof item.originalPrice === 'number'
+                      ? `<span class="text-[11px] text-subtle line-through">$${item.originalPrice}</span>`
+                      : ''
+                  }
+                </div>
+              </div>
+              <button
+                type="button"
+                data-remove-cart="${escapeHtml(item.id)}"
+                aria-label="Quitar ${safeTitle} del carrito"
+                class="rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-muted hover:border-border hover:bg-surface hover:text-wine transition-colors cursor-pointer"
+              >
+                Quitar
+              </button>
+            </li>
+          `;
+        })
+        .join('');
+
+      subtotalEl.textContent = `$${detail.total} USD`;
+
+      itemsList.querySelectorAll<HTMLButtonElement>('[data-remove-cart]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.removeCart;
+          if (id) removeFromCart(id);
+        });
+      });
+    }
+  }
+
+  // Hydrate initial state from localStorage
+  renderCartState(getCartSummary());
+
+  window.addEventListener('cart:updated', ((event: CustomEvent<CartUpdatedDetail>) => {
+    renderCartState(event.detail);
+  }) as EventListener);
+
+  window.addEventListener('cart:open', openDrawer);
+
+  closeBtn?.addEventListener('click', closeDrawer);
+  backdrop?.addEventListener('click', closeDrawer);
+  exploreLink?.addEventListener('click', closeDrawer);
+  checkoutBtn?.addEventListener('click', () => {
+    checkoutFeedback?.classList.remove('hidden');
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && wrapper && !wrapper.classList.contains('hidden')) {
+      closeDrawer();
+    }
+  });
+</script>

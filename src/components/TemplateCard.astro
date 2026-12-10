@@ -1,5 +1,6 @@
 ---
 import type { Template } from '../data/templates';
+import { withBase } from '../utils/paths';
 
 interface Props {
   template: Template;
@@ -8,6 +9,7 @@ interface Props {
 
 const { template, index } = Astro.props;
 
+const productHref = withBase(`/plantillas/${template.slug}`);
 const isPack = typeof template.originalPrice === 'number';
 const discountPercent =
   isPack && template.originalPrice
@@ -25,6 +27,17 @@ const searchIndex = [
 ]
   .join(' ')
   .toLowerCase();
+
+const quickCartPayload = JSON.stringify({
+  id: template.id,
+  slug: template.slug,
+  title: template.title,
+  price: template.price,
+  originalPrice: template.originalPrice,
+  slidesCount: template.slidesCount,
+  canvaVersion: template.canvaVersion,
+  coverImage: template.coverImage,
+});
 ---
 
 <article
@@ -38,18 +51,16 @@ const searchIndex = [
   data-price={String(template.price)}
   data-order={String(index)}
   data-search={searchIndex}
-  class="group flex flex-col rounded-2xl border border-line bg-surface p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-(--shadow-card-hover)"
+  class="group flex flex-col rounded-2xl border border-border bg-surface p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-(--shadow-card-hover)"
 >
-  <!-- 4:3 Image Container with Smooth Cover -> Hover Spread Transition -->
-  <div class="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-paper-warm">
-    <button
-      id={`preview-img-btn-${template.id}`}
-      type="button"
-      data-open-detail={template.id}
-      aria-label={`Ver vista previa de ${template.title}`}
-      class="block h-full w-full text-left focus:outline-none cursor-pointer"
+  <!-- 4:3 Image Container linking directly to dedicated Product Page -->
+  <div class="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-cream-warm/50">
+    <a
+      id={`card-img-link-${template.id}`}
+      href={productHref}
+      aria-label={`Ver página de ${template.title}`}
+      class="block h-full w-full focus:outline-none"
     >
-      <!-- Primary Cover Illustration -->
       <img
         src={template.coverImage}
         alt={template.title}
@@ -57,7 +68,6 @@ const searchIndex = [
         decoding="async"
         class="h-full w-full object-cover transition-all duration-500 ease-out group-hover:scale-[1.03] group-hover:opacity-0"
       />
-      <!-- Secondary Interior Spread on Hover -->
       <img
         src={template.hoverImage}
         alt={`Vista interior de páginas incluidas en ${template.title}`}
@@ -65,18 +75,18 @@ const searchIndex = [
         decoding="async"
         class="absolute inset-0 h-full w-full object-cover opacity-0 scale-[1.01] transition-all duration-500 ease-out group-hover:opacity-100 group-hover:scale-100"
       />
-    </button>
+    </a>
 
-    <!-- Floating Top Badges (Single Uncrowded Row: Left Compatibility, Right Pack/Freebie) -->
+    <!-- Floating Top Badges (Single Uncrowded Row) -->
     <div class="pointer-events-none absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
       {
         template.canvaVersion === 'Gratis' ? (
-          <span class="inline-flex items-center gap-1 rounded-full border border-line/80 bg-surface/92 backdrop-blur-xs px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-ink shadow-2xs">
-            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-sage" aria-hidden="true" />
+          <span class="inline-flex items-center gap-1 rounded-full border border-border bg-surface/94 backdrop-blur-xs px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-ink shadow-2xs">
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-wine" aria-hidden="true" />
             Apto Canva Gratis
           </span>
         ) : (
-          <span class="inline-flex items-center rounded-full border border-line/80 bg-surface/92 backdrop-blur-xs px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-ink-muted shadow-2xs">
+          <span class="inline-flex items-center rounded-full border border-border bg-surface/94 backdrop-blur-xs px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-muted shadow-2xs">
             Canva Pro
           </span>
         )
@@ -84,7 +94,7 @@ const searchIndex = [
 
       {
         template.isFree && (
-          <span class="inline-flex items-center rounded-full bg-sage px-2.5 py-1 text-[11px] font-semibold tracking-wide whitespace-nowrap text-paper shadow-2xs">
+          <span class="inline-flex items-center rounded-full bg-wine px-2.5 py-1 text-[11px] font-semibold tracking-wide whitespace-nowrap text-cream shadow-2xs">
             Gratis
           </span>
         )
@@ -92,17 +102,16 @@ const searchIndex = [
 
       {
         !template.isFree && isPack && (
-          <span class="inline-flex items-center rounded-full bg-ink/90 backdrop-blur-xs px-2.5 py-1 text-[11px] font-semibold tracking-wide whitespace-nowrap text-paper shadow-2xs">
+          <span class="inline-flex items-center rounded-full bg-ink/92 backdrop-blur-xs px-2.5 py-1 text-[11px] font-semibold tracking-wide whitespace-nowrap text-cream shadow-2xs">
             Pack x{template.slidesCount}
           </span>
         )
       }
     </div>
 
-    <!-- Subtle Hover Hint Pill Bottom-Right -->
     <span
       aria-hidden="true"
-      class="pointer-events-none absolute bottom-2.5 right-2.5 rounded-full bg-surface/90 backdrop-blur-xs border border-line/80 px-2.5 py-1 text-[10px] font-medium text-ink-muted opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0"
+      class="pointer-events-none absolute bottom-2.5 right-2.5 rounded-full bg-surface/92 backdrop-blur-xs border border-border px-2.5 py-1 text-[10px] font-medium text-muted opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0"
     >
       Vista interior
     </span>
@@ -110,45 +119,50 @@ const searchIndex = [
 
   <!-- Lower Card Information -->
   <div class="flex flex-1 flex-col px-1.5 pt-3.5 pb-1">
-    <!-- Category & Included Designs Count -->
-    <div class="flex items-center justify-between gap-2 text-xs text-ink-subtle">
-      <span class="font-medium text-terracotta">{template.category}</span>
-      <span>{template.slidesCount} diseños incluidos</span>
+    <!-- Category, Slides & Etsy-style Rating -->
+    <div class="flex items-center justify-between gap-2 text-xs text-muted">
+      <span class="font-semibold text-wine">{template.category}</span>
+      <span class="inline-flex items-center gap-1 text-[11px]">
+        <svg class="h-3.5 w-3.5 fill-wine text-wine" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <span class="font-semibold text-ink">{template.rating.toFixed(1)}</span>
+        <span class="text-subtle">({template.reviewsCount})</span>
+      </span>
     </div>
 
-    <!-- Title & Short Subtitle -->
-    <h3 class="mt-1.5 font-serif text-lg font-medium tracking-[-0.015em] leading-snug text-ink group-hover:text-terracotta transition-colors">
-      <button
-        id={`title-btn-${template.id}`}
-        type="button"
-        data-open-detail={template.id}
-        class="text-left focus:outline-none cursor-pointer"
-      >
+    <h3 class="mt-1.5 font-serif text-[1.3rem] font-semibold tracking-[-0.01em] leading-snug text-ink group-hover:text-wine transition-colors">
+      <a id={`title-link-${template.id}`} href={productHref} class="block">
         {template.title}
-      </button>
+      </a>
     </h3>
 
-    <p class="mt-1 text-xs sm:text-[13px] text-ink-muted leading-relaxed line-clamp-2">
+    <p class="mt-1 text-xs sm:text-[13px] text-muted leading-relaxed line-clamp-2">
       {template.subtitle}
     </p>
 
-    <!-- Bottom Row: Price & Subtle "Ver detalles" Button -->
-    <div class="mt-auto pt-4 flex items-center justify-between gap-2 border-t border-line/70 mt-4">
-      <div class="flex items-baseline gap-1.5 flex-wrap">
+    <p class="mt-2 text-[11px] font-medium text-subtle">
+      {template.slidesCount} diseños incluidos · {template.format}
+    </p>
+
+    <!-- Bottom Row: Price + Quick Add + Primary "Ver detalles" Link -->
+    <div class="mt-auto pt-3.5 flex items-center justify-between gap-2 border-t border-border/80 mt-3.5">
+      <div class="flex items-baseline gap-1.5 whitespace-nowrap">
         {
           template.isFree ? (
-            <span class="font-serif text-lg font-medium text-sage">Gratis</span>
+            <span class="font-serif text-xl font-semibold text-wine">Gratis</span>
           ) : (
             <>
-              <span class="font-serif text-lg font-medium text-ink">${template.price}</span>
-              <span class="text-[11px] font-medium text-ink-subtle">USD</span>
-              {template.originalPrice && (
-                <span class="text-xs text-ink-subtle line-through decoration-ink-subtle/70">
+              <span class="font-serif text-xl font-semibold text-ink">${template.price}</span>
+              {template.originalPrice ? (
+                <span class="text-xs text-subtle line-through decoration-subtle/70">
                   ${template.originalPrice}
                 </span>
+              ) : (
+                <span class="text-[11px] font-medium text-muted">USD</span>
               )}
               {discountPercent > 0 && (
-                <span class="rounded bg-terracotta-soft px-1.5 py-0.5 text-[10px] font-semibold text-terracotta">
+                <span class="rounded bg-wine-soft px-1.5 py-0.5 text-[10px] font-semibold text-wine">
                   -{discountPercent}%
                 </span>
               )}
@@ -157,24 +171,66 @@ const searchIndex = [
         }
       </div>
 
-      <button
-        id={`detail-btn-${template.id}`}
-        type="button"
-        data-open-detail={template.id}
-        class="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-ink hover:border-ink/30 hover:bg-paper-warm transition-all cursor-pointer"
-      >
-        <span>Ver detalles</span>
-        <svg
-          class="h-3.5 w-3.5 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-          aria-hidden="true"
+      <div class="flex items-center gap-1.5 shrink-0">
+        {
+          !template.isFree && (
+            <button
+              id={`quick-add-${template.id}`}
+              type="button"
+              data-quick-add={quickCartPayload}
+              aria-label={`Sumar ${template.title} al carrito`}
+              title="Sumar al carrito"
+              class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-cream text-ink hover:border-wine hover:bg-wine hover:text-cream transition-colors cursor-pointer"
+            >
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 6.5H15L15.8 16.5H4.2L5 6.5Z" stroke-linejoin="round" />
+                <path d="M7.5 6.5V5.2C7.5 3.82 8.62 2.7 10 2.7C11.38 2.7 12.5 3.82 12.5 5.2V6.5" stroke-linecap="round" />
+                <path d="M10 9.5V13.5M8 11.5H12" stroke-linecap="round" />
+              </svg>
+            </button>
+          )
+        }
+
+        <a
+          id={`detail-link-${template.id}`}
+          href={productHref}
+          class="inline-flex items-center gap-1 rounded-lg border border-border bg-cream px-3 py-1.5 text-xs font-semibold text-ink hover:border-wine/40 hover:bg-cream-warm/80 hover:text-wine transition-all"
         >
-          <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </button>
+          <span>Ver detalles</span>
+          <svg
+            class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
     </div>
   </div>
 </article>
+
+<script>
+  import { addToCart, type CartItem } from '../scripts/cart';
+
+  document.querySelectorAll<HTMLButtonElement>('[data-quick-add]').forEach((btn) => {
+    if (btn.dataset.boundQuickAdd === 'true') return;
+    btn.dataset.boundQuickAdd = 'true';
+
+    btn.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const raw = btn.dataset.quickAdd;
+      if (!raw) return;
+      try {
+        const item = JSON.parse(raw) as CartItem;
+        addToCart(item, { openDrawer: true });
+      } catch {
+        // Ignore malformed payload
+      }
+    });
+  });
+</script>

@@ -1,39 +1,46 @@
 # Estudio Ilustrado — Tienda de Plantillas Editables en Canva
 
-Base de proyecto (Fase 1) para e-commerce editorial de plantillas ilustradas editables en **Canva**, construida con **Astro**, **TypeScript (strict)** y **Tailwind CSS v4** (`@tailwindcss/vite`).
+Tienda editorial (Fase 2) de plantillas ilustradas editables en **Canva**, construida con **Astro**, **TypeScript (strict)** y **Tailwind CSS v4** (`@tailwindcss/vite`).
 
-## Stack y Arquitectura
+## Sistema de Diseño («Lemon Cream & Red Wine»)
 
-- **Framework:** Astro (`astro/tsconfigs/strict`)
-- **Estilos:** Tailwind CSS v4 (`@tailwindcss/vite`) con tokens de diseño en `src/styles/global.css`
-- **Interactividad:** Vanilla TypeScript ligero en cliente (filtrado instantáneo, búsqueda normalizada sin tildes, ordenamiento, modal de vista rápida y mini-carrito)
-- **Tipografía:** *Fraunces* (Serif editorial) + *Plus Jakarta Sans* (UI Sans)
+- **Paleta:** Lemon Cream (`#FFF7E1`), Superficie Marfil (`#FFFDF7`), Bordes cálidos (`#EADEC4`), Red Wine (`#790C12` / hover `#58080D`) y Texto Vino-Espresso (`#2B1416` / `#6E5254`).
+- **Tipografía:** *Cormorant Garamond* (títulos editoriales), *Pinyon Script* (acento puntual en Hero y Lead Magnet) y *Plus Jakarta Sans* (UI, precios y lectura).
+- **Carrito Global:** Store desacoplado en `src/scripts/cart.ts` persistido en `localStorage` y sincronizado mediante eventos (`cart:updated`, `cart:open`) con `src/components/CartDrawer.astro`.
 
 ## Estructura del Proyecto
 
 ```text
 /
+├── .github/workflows/deploy.yml  # Despliegue automático en GitHub Pages
 ├── public/
 │   ├── favicon.svg
-│   └── images/templates/         # Ilustraciones de portada (cover) y vistas interiores (hover)
+│   └── images/templates/         # 24 láminas .jpg 4:3 (8 portadas, 8 hover interiores y 8 detalles)
 ├── src/
 │   ├── components/
-│   │   ├── CatalogSection.astro  # Catálogo interactivo (filtros, buscador, orden, vista rápida y carrito)
-│   │   ├── Footer.astro          # Links rápidos, redes y aviso legal sobre Canva
-│   │   ├── Hero.astro            # Propuesta de valor + CTAs + collage editorial
+│   │   ├── CartDrawer.astro      # Carrito lateral global montado en Layout.astro
+│   │   ├── CatalogSection.astro  # Filtros, buscador instantáneo, orden y grilla desacoplada
+│   │   ├── Footer.astro          # Footer en Red Wine con links rápidos y aviso legal Canva
+│   │   ├── Hero.astro            # Propuesta de valor + CTAs + collage enlazado a productos
 │   │   ├── HowItWorks.astro      # Flujo de compra y edición en 3 pasos
-│   │   ├── LeadMagnetBanner.astro# Suscripción por email con regalo gratuito ("Calma Diaria")
-│   │   ├── Navbar.astro          # Barra superior sticky con accesos de filtro y contador de carrito
-│   │   ├── TemplateCard.astro    # Tarjeta 4:3 con transición cover -> hover y badges
-│   │   └── TrustBar.astro        # Barra de garantías (entrega inmediata, Canva Gratis, celu/PC)
+│   │   ├── LeadMagnetBanner.astro# Bloque protagonista en Red Wine con muestra gratuita
+│   │   ├── Navbar.astro          # Barra sticky con navegación multi-página y contador global
+│   │   ├── TemplateCard.astro    # Tarjeta 4:3 enlazada a /plantillas/[slug] + botón rápido de carrito
+│   │   └── TrustBar.astro        # 4 garantías para compradores no diseñadores
 │   ├── data/
-│   │   └── templates.ts          # Interfaces TypeScript estrictas y catálogo de 8 plantillas
+│   │   └── templates.ts          # Catálogo enriquecido (galerías, entregables, reseñas, FAQs)
 │   ├── layouts/
-│   │   └── Layout.astro          # Metadatos SEO, Open Graph y fuentes de Google Fonts
+│   │   └── Layout.astro          # Metadatos SEO dinámicos, fuentes y CartDrawer global
 │   ├── pages/
-│   │   └── index.astro           # Landing Page principal + Catálogo
-│   └── styles/
-│       └── global.css            # Sistema de diseño ("Galería Editorial") y animaciones
+│   │   ├── index.astro           # Home + Catálogo interactivo
+│   │   └── plantillas/
+│   │       └── [slug].astro      # Página individual de producto (galería, reseñas, FAQ y sticky buy box)
+│   ├── scripts/
+│   │   └── cart.ts               # Store de carrito en localStorage + eventos personalizados
+│   ├── styles/
+│   │   └── global.css            # Tokens @theme "Lemon Cream & Red Wine"
+│   └── utils/
+│       └── paths.ts              # Helper withBase para compatibilidad con subrutas en GitHub Pages
 ├── astro.config.mjs
 ├── package.json
 └── tsconfig.json
@@ -45,6 +52,6 @@ Base de proyecto (Fase 1) para e-commerce editorial de plantillas ilustradas edi
 | :--- | :--- |
 | `npm install` | Instala las dependencias del proyecto |
 | `npm run dev` | Inicia el servidor de desarrollo local en `http://localhost:4321` |
-| `npx astro check` | Ejecuta validación estricta de tipos TypeScript y plantillas Astro |
-| `npm run build` | Genera la compilación estática de producción en `./dist/` |
+| `npm run check` | Ejecuta validación estricta de tipos TypeScript y plantillas Astro |
+| `npm run build` | Genera la compilación estática de producción (Home + 8 páginas de producto) |
 | `npm run preview` | Previsualiza localmente el sitio compilado |

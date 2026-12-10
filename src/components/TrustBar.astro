@@ -23,14 +23,14 @@ const trustItems = [
 ] as const;
 ---
 
-<section aria-label="Garantías de confianza" class="border-y border-line bg-paper-warm/60">
+<section aria-label="Garantías de confianza" class="border-y border-border bg-surface/85">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-7">
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-6 gap-x-4 sm:gap-x-8">
       {
         trustItems.map((item) => (
           <div class="flex items-start sm:items-center gap-3 sm:gap-3.5">
             <div
-              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface border border-line text-terracotta shadow-2xs"
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cream border border-border text-wine shadow-2xs"
               aria-hidden="true"
             >
               {item.icon === 'bolt' && (
@@ -39,7 +39,7 @@ const trustItems = [
                 </svg>
               )}
               {item.icon === 'sparkles' && (
-                <svg class="h-4.5 w-4.5 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
                   <path d="M9 12.5L11.2 14.7L15.5 9.8" stroke-linecap="round" stroke-linejoin="round" />
                   <circle cx="12" cy="12" r="8.5" />
                 </svg>
@@ -51,16 +51,16 @@ const trustItems = [
                 </svg>
               )}
               {item.icon === 'devices' && (
-                <svg class="h-4.5 w-4.5 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
                   <rect x="3" y="5" width="13" height="10" rx="1.8" />
                   <path d="M7 18.5H12" stroke-linecap="round" />
-                  <rect x="15.5" y="9.5" width="5.5" height="9.5" rx="1.4" fill="#FAF9F6" />
+                  <rect x="15.5" y="9.5" width="5.5" height="9.5" rx="1.4" fill="#FFFDF7" />
                 </svg>
               )}
             </div>
             <div class="min-w-0">
               <p class="text-xs sm:text-sm font-semibold text-ink leading-snug">{item.title}</p>
-              <p class="mt-0.5 text-[11px] sm:text-xs text-ink-subtle leading-snug">{item.subtitle}</p>
+              <p class="mt-0.5 text-[11px] sm:text-xs text-muted leading-snug">{item.subtitle}</p>
             </div>
           </div>
         ))

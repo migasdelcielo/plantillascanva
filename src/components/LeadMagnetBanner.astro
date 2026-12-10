@@ -1,43 +1,39 @@
 ---
 import { withBase } from '../utils/paths';
+
+const freebieDetailHref = withBase('/plantillas/calma-diaria-planner-gratuito');
 ---
 
 <section id="muestra-gratis" class="py-16 sm:py-22 scroll-mt-16">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="overflow-hidden rounded-3xl border border-line bg-paper-warm shadow-(--shadow-editorial)">
-      <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
-        <!-- Left Preview Artwork -->
-        <div class="lg:col-span-5 p-4 sm:p-6 lg:p-8">
-          <div class="relative overflow-hidden rounded-2xl border border-line bg-surface aspect-[4/3] shadow-sm">
-            <img
-              src={withBase('/images/templates/calma-planner-cover.jpg')}
-              alt="Muestra gratuita: Planner Semanal Ilustrado Calma Diaria editable en Canva"
-              loading="lazy"
-              class="h-full w-full object-cover"
-            />
-            <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-sage px-3 py-1 text-xs font-semibold text-paper shadow-2xs">
-              Regalo de bienvenida · $0
-            </span>
+    <div class="relative overflow-hidden rounded-3xl bg-wine text-cream border border-wine-dark shadow-(--shadow-editorial)">
+      <!-- Subtle Editorial Inner Frame Line -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-3 sm:inset-4 rounded-2xl border border-cream/15"
+      ></div>
+
+      <div class="relative grid grid-cols-1 lg:grid-cols-12 items-center gap-8 p-6 sm:p-10 lg:p-14">
+        <!-- Left Copy & High-Contrast Form -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-cream/25 bg-wine-dark/60 px-3.5 py-1 text-xs font-semibold tracking-wide text-cream">
+            <span class="h-1.5 w-1.5 rounded-full bg-cream" aria-hidden="true"></span>
+            Muestra gratuita · Editable en Canva Gratis
           </div>
-        </div>
 
-        <!-- Right Lead Magnet Form -->
-        <div class="lg:col-span-7 px-6 pb-8 pt-2 sm:px-10 sm:pb-10 lg:py-12 lg:pr-12">
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sage">
-            Probá antes de comprar
-          </p>
-          <h2 class="mt-2 font-serif text-2xl sm:text-3xl lg:text-4xl font-medium tracking-[-0.02em] leading-tight text-ink">
-            Llevate gratis el planner ilustrado <span class="italic font-normal text-terracotta">«Calma Diaria»</span>
+          <h2 class="mt-4 font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.015em] leading-[1.08] text-cream">
+            Probá antes de comprar: llevate nuestro planner ilustrado{' '}
+            <span class="font-script text-[1.16em] font-normal text-cream-warm whitespace-nowrap">
+              de regalo
+            </span>
           </h2>
-          <p class="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed max-w-xl">
-            Suscribite al correo del estudio y recibí al instante las <strong class="font-semibold text-ink">6 páginas A4 editables en Canva Gratis</strong> (plan semanal, tracker de hábitos y notas con ilustraciones originales) para comprobar lo fácil que es personalizarlas.
+
+          <p class="mt-4 text-sm sm:text-base text-cream/85 leading-relaxed max-w-xl">
+            Comprobá vos misma lo fácil que es editar nuestras plantillas en Canva sin saber diseñar. Te enviamos al instante las{' '}
+            <strong class="font-semibold text-cream">6 páginas A4 de «Calma Diaria»</strong> (plan semanal, tracker de hábitos, comidas y notas ilustradas).
           </p>
 
-          <form
-            id="lead-magnet-form"
-            class="mt-6 max-w-lg"
-            novalidate
-          >
+          <form id="lead-magnet-form" class="mt-7 max-w-xl" novalidate>
             <div class="flex flex-col sm:flex-row gap-3">
               <div class="flex-1">
                 <label for="lead-email-input" class="sr-only">Tu correo electrónico</label>
@@ -48,48 +44,78 @@ import { withBase } from '../utils/paths';
                   required
                   placeholder="tucorreo@ejemplo.com"
                   autocomplete="email"
-                  class="w-full rounded-xl border border-line-strong bg-surface px-4 py-3.5 text-sm text-ink placeholder:text-ink-subtle focus:border-terracotta focus:outline-none transition-colors"
+                  class="w-full rounded-xl border border-cream/30 bg-surface px-4 py-3.5 text-sm text-ink placeholder:text-subtle focus:border-cream focus:outline-none transition-colors"
                 />
               </div>
               <button
                 id="lead-submit-btn"
                 type="submit"
-                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-ink px-6 py-3.5 text-sm font-semibold text-paper hover:bg-terracotta transition-colors cursor-pointer"
+                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-cream px-6 py-3.5 text-sm font-bold text-wine shadow-sm hover:bg-cream-warm active:translate-y-px transition-all cursor-pointer"
               >
-                <span>Enviar muestra gratis</span>
-                <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <span>Recibir muestra gratis</span>
+                <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                   <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </button>
             </div>
-            <p id="lead-form-error" class="hidden mt-2 text-xs font-medium text-terracotta" role="alert">
-              Por favor, ingresá un correo electrónico válido para enviarte el acceso.
+
+            <p id="lead-form-error" class="hidden mt-2.5 text-xs font-semibold text-cream-warm" role="alert">
+              Ingresá un correo electrónico válido para que podamos enviarte el link de Canva.
             </p>
-            <p class="mt-3 text-xs text-ink-subtle">
-              Cero spam. Solo recursos ilustrados nuevos y descuentos de lanzamiento. Podés darte de baja en un clic.
-            </p>
+
+            <div class="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-cream/75">
+              <span>Cero spam · Te podés desuscribir en 1 clic.</span>
+              <a
+                href={freebieDetailHref}
+                class="font-semibold text-cream underline underline-offset-4 hover:text-cream-warm transition-colors"
+              >
+                Ver las 6 páginas incluidas →
+              </a>
+            </div>
           </form>
 
           <!-- Instant Confirmation Message -->
           <div
             id="lead-form-success"
-            class="hidden mt-6 max-w-lg rounded-2xl border border-sage/30 bg-sage-soft/80 p-4 text-sm text-ink"
+            class="hidden mt-7 max-w-xl rounded-2xl border border-cream/30 bg-wine-dark/80 p-4 text-sm text-cream"
             role="status"
           >
             <div class="flex items-start gap-3">
-              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage text-paper">
-                <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cream text-wine">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2">
                   <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </span>
               <div>
-                <p class="font-semibold text-ink">¡Tu plantilla gratuita va en camino!</p>
-                <p id="lead-success-detail" class="mt-0.5 text-xs text-ink-muted leading-relaxed">
-                  Revisá tu bandeja de entrada para abrir el link directo de Canva Gratis.
+                <p class="font-semibold text-cream">¡Tu planner gratuito va en camino!</p>
+                <p id="lead-success-detail" class="mt-0.5 text-xs text-cream/85 leading-relaxed">
+                  Revisá tu bandeja de entrada para abrir el link directo en Canva Gratis.
                 </p>
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Right Tilted Editorial Stationery Miniature -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <a
+            href={freebieDetailHref}
+            aria-label="Ver detalles de la plantilla gratuita Calma Diaria"
+            class="group relative block w-full max-w-md rounded-2xl bg-surface p-2.5 sm:p-3 shadow-2xl -rotate-2 hover:rotate-0 transition-transform duration-500"
+          >
+            <div class="overflow-hidden rounded-xl border border-border aspect-[4/3]">
+              <img
+                src={withBase('/images/templates/calma-planner-cover.jpg')}
+                alt="Muestra gratuita: Planner Semanal Ilustrado Calma Diaria editable en Canva"
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </div>
+            <div class="mt-2.5 px-1 flex items-center justify-between text-xs">
+              <span class="font-serif text-base font-semibold text-ink">Calma Diaria · Planner A4</span>
+              <span class="rounded-full bg-wine-soft px-2.5 py-0.5 font-semibold text-wine">Gratis · $0</span>
+            </div>
+          </a>
         </div>
       </div>
     </div>

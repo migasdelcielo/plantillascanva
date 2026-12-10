@@ -8,30 +8,28 @@ function getFilterCount(filter: CatalogFilter): number {
   if (filter === 'Packs') return templates.filter((t) => typeof t.originalPrice === 'number').length;
   return templates.filter((t) => t.category === filter).length;
 }
-
-const serializedTemplates = JSON.stringify(templates);
 ---
 
 <section id="catalogo" class="py-14 sm:py-20 scroll-mt-16">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <!-- Editorial Section Header -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-line">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-border">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-wine">
           Colección Curada
         </p>
-        <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-ink">
+        <h2 class="mt-2 font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-[-0.02em] text-ink">
           Explorá el catálogo ilustrado
         </h2>
       </div>
-      <p class="text-sm text-ink-muted max-w-md">
-        Pasá el cursor sobre cada diseño para espiar las páginas interiores y la paleta editable incluida.
+      <p class="text-sm text-muted max-w-md">
+        Pasá el cursor sobre cada diseño para espiar las páginas interiores o hacé clic para ver todo lo que incluye.
       </p>
     </div>
 
     <!-- Interactive Controls Bar: Categories + Search & Sort Toolbar -->
     <div class="mt-7 flex flex-col gap-4">
-      <!-- Row 1: Category Filter Strip (Touch-scrollable on mobile, wraps cleanly on desktop) -->
+      <!-- Row 1: Category Filter Strip -->
       <div
         id="catalog-filter-bar"
         role="tablist"
@@ -52,8 +50,8 @@ const serializedTemplates = JSON.stringify(templates);
                 class:list={[
                   'shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs sm:text-[13px] font-medium transition-all cursor-pointer',
                   isDefault
-                    ? 'bg-ink text-paper border-ink shadow-2xs'
-                    : 'bg-surface text-ink-muted border-line hover:border-line-strong hover:text-ink',
+                    ? 'bg-wine text-cream border-wine shadow-2xs'
+                    : 'bg-surface text-muted border-border hover:border-border-strong hover:text-ink',
                 ]}
               >
                 <span>{filter}</span>
@@ -61,7 +59,7 @@ const serializedTemplates = JSON.stringify(templates);
                   data-filter-count
                   class:list={[
                     'rounded-full px-1.5 py-0.2 text-[10px] font-semibold',
-                    isDefault ? 'bg-paper/20 text-paper' : 'bg-paper-warm text-ink-subtle',
+                    isDefault ? 'bg-cream/20 text-cream' : 'bg-cream text-subtle',
                   ]}
                 >
                   {count}
@@ -74,14 +72,14 @@ const serializedTemplates = JSON.stringify(templates);
 
       <!-- Row 2: Active Results Summary + Search Input + Sort Selector -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-        <div class="flex items-center gap-3 text-xs text-ink-subtle">
+        <div class="flex items-center gap-3 text-xs text-muted">
           <p id="catalog-results-count" aria-live="polite">
             Mostrando <strong class="font-semibold text-ink">{templates.length}</strong> plantillas
           </p>
           <button
             id="catalog-inline-reset"
             type="button"
-            class="hidden text-xs font-semibold text-terracotta hover:text-terracotta-dark underline underline-offset-4 cursor-pointer"
+            class="hidden text-xs font-semibold text-wine hover:text-wine-dark underline underline-offset-4 cursor-pointer"
           >
             Limpiar filtros
           </button>
@@ -92,7 +90,7 @@ const serializedTemplates = JSON.stringify(templates);
           <div class="relative sm:w-80">
             <label for="catalog-search" class="sr-only">Buscar plantillas</label>
             <svg
-              class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-subtle"
+              class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-subtle"
               viewBox="0 0 20 20"
               fill="none"
               stroke="currentColor"
@@ -107,13 +105,13 @@ const serializedTemplates = JSON.stringify(templates);
               type="search"
               placeholder="Buscar boda, carrusel, agenda..."
               autocomplete="off"
-              class="w-full rounded-xl border border-line bg-surface pl-9 pr-8 py-2 text-xs sm:text-sm text-ink placeholder:text-ink-subtle focus:border-terracotta focus:outline-none transition-colors"
+              class="w-full rounded-xl border border-border bg-surface pl-9 pr-8 py-2 text-xs sm:text-sm text-ink placeholder:text-subtle focus:border-wine focus:outline-none transition-colors"
             />
             <button
               id="catalog-search-clear"
               type="button"
               aria-label="Limpiar búsqueda"
-              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 h-5 w-5 items-center justify-center rounded-full text-ink-subtle hover:bg-paper-warm hover:text-ink cursor-pointer"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 h-5 w-5 items-center justify-center rounded-full text-subtle hover:bg-cream hover:text-ink cursor-pointer"
             >
               ×
             </button>
@@ -124,14 +122,14 @@ const serializedTemplates = JSON.stringify(templates);
             <label for="catalog-sort" class="sr-only">Ordenar plantillas por</label>
             <select
               id="catalog-sort"
-              class="w-full appearance-none rounded-xl border border-line bg-surface pl-3.5 pr-9 py-2 text-xs sm:text-sm font-medium text-ink focus:border-terracotta focus:outline-none transition-colors cursor-pointer"
+              class="w-full appearance-none rounded-xl border border-border bg-surface pl-3.5 pr-9 py-2 text-xs sm:text-sm font-medium text-ink focus:border-wine focus:outline-none transition-colors cursor-pointer"
             >
               <option value="featured">Ordenar: Destacados</option>
               <option value="price-asc">Menor precio</option>
               <option value="price-desc">Mayor precio</option>
             </select>
             <svg
-              class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-subtle"
+              class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-subtle"
               viewBox="0 0 20 20"
               fill="none"
               stroke="currentColor"
@@ -156,226 +154,32 @@ const serializedTemplates = JSON.stringify(templates);
     <!-- Empty State -->
     <div
       id="catalog-empty-state"
-      class="hidden mt-8 rounded-3xl border border-line bg-surface px-6 py-14 text-center"
+      class="hidden mt-8 rounded-3xl border border-border bg-surface px-6 py-14 text-center"
     >
-      <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-paper-warm text-terracotta">
+      <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-cream text-wine border border-border">
         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />
           <path d="M16.5 16.5L21 21" stroke-linecap="round" />
         </svg>
       </div>
-      <h3 class="mt-4 font-serif text-xl font-medium text-ink">
+      <h3 class="mt-4 font-serif text-2xl font-semibold text-ink">
         No encontramos plantillas para esa búsqueda
       </h3>
-      <p class="mt-1.5 text-sm text-ink-muted max-w-md mx-auto">
+      <p class="mt-1.5 text-sm text-muted max-w-md mx-auto">
         Probá con otras palabras como «Instagram», «boda», «agenda» o explorá todas las categorías del estudio.
       </p>
       <button
         id="catalog-reset-btn"
         type="button"
-        class="mt-5 inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-2.5 text-xs font-semibold text-paper hover:bg-ink/90 transition-colors cursor-pointer"
+        class="mt-5 inline-flex items-center gap-2 rounded-xl bg-wine px-5 py-2.5 text-xs font-semibold text-cream hover:bg-wine-dark transition-colors cursor-pointer"
       >
         Ver todas las plantillas
       </button>
     </div>
   </div>
-
-  <!-- Quick-View Product Detail Modal -->
-  <div
-    id="template-detail-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-template-title"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6"
-  >
-    <div
-      id="template-modal-backdrop"
-      class="fixed inset-0 bg-ink/45 backdrop-blur-xs transition-opacity"
-    ></div>
-
-    <div class="relative z-10 w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl border border-line bg-paper p-4 sm:p-7 shadow-2xl">
-      <button
-        id="template-modal-close"
-        type="button"
-        aria-label="Cerrar vista de detalles"
-        class="absolute top-4 right-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-ink hover:bg-paper-warm transition-colors cursor-pointer"
-      >
-        <svg class="h-4.5 w-4.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75">
-          <path d="M5 5L15 15M15 5L5 15" stroke-linecap="round" />
-        </svg>
-      </button>
-
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-        <!-- Artwork Preview Column -->
-        <div class="md:col-span-7">
-          <div class="overflow-hidden rounded-2xl border border-line bg-surface aspect-[4/3]">
-            <img
-              id="modal-main-image"
-              src=""
-              alt=""
-              class="h-full w-full object-cover transition-opacity duration-300"
-            />
-          </div>
-          <div class="mt-3 flex items-center gap-2">
-            <button
-              id="modal-tab-cover"
-              type="button"
-              class="flex-1 rounded-xl border border-ink bg-ink px-3 py-2 text-xs font-semibold text-paper transition-colors cursor-pointer"
-            >
-              Portada ilustrada
-            </button>
-            <button
-              id="modal-tab-hover"
-              type="button"
-              class="flex-1 rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink-muted hover:text-ink transition-colors cursor-pointer"
-            >
-              Páginas incluidas
-            </button>
-          </div>
-        </div>
-
-        <!-- Specs & Conversion Column -->
-        <div class="md:col-span-5 flex flex-col">
-          <div id="modal-badges" class="flex flex-wrap items-center gap-1.5 pr-8"></div>
-
-          <p id="modal-category" class="mt-3 text-xs font-semibold uppercase tracking-wider text-terracotta"></p>
-          <h3 id="modal-template-title" class="mt-1 font-serif text-2xl font-medium tracking-[-0.02em] text-ink leading-snug"></h3>
-          <p id="modal-description" class="mt-3 text-sm text-ink-muted leading-relaxed"></p>
-
-          <!-- Specification List -->
-          <dl class="mt-5 grid grid-cols-2 gap-2.5 rounded-2xl border border-line bg-surface p-3.5 text-xs">
-            <div>
-              <dt class="text-ink-subtle">Incluye</dt>
-              <dd id="modal-slides" class="mt-0.5 font-semibold text-ink"></dd>
-            </div>
-            <div>
-              <dt class="text-ink-subtle">Formato</dt>
-              <dd id="modal-format" class="mt-0.5 font-semibold text-ink"></dd>
-            </div>
-            <div>
-              <dt class="text-ink-subtle">Compatibilidad</dt>
-              <dd id="modal-canva" class="mt-0.5 font-semibold text-sage"></dd>
-            </div>
-            <div>
-              <dt class="text-ink-subtle">Entrega</dt>
-              <dd class="mt-0.5 font-semibold text-ink">Link instantáneo</dd>
-            </div>
-          </dl>
-
-          <!-- Price + Primary CTA -->
-          <div class="mt-6 pt-4 border-t border-line flex items-center justify-between">
-            <div class="flex items-baseline gap-2">
-              <span id="modal-price" class="font-serif text-2xl font-medium text-ink"></span>
-              <span id="modal-original-price" class="hidden text-sm text-ink-subtle line-through"></span>
-            </div>
-            <span class="text-[11px] text-ink-subtle">Pago único · Uso ilimitado</span>
-          </div>
-
-          <button
-            id="modal-primary-cta"
-            type="button"
-            class="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-terracotta px-5 py-3.5 text-sm font-semibold text-paper hover:bg-terracotta-dark transition-colors cursor-pointer"
-          >
-            Agregar al carrito
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Slide-Over Mini Cart Drawer -->
-  <div
-    id="cart-drawer-wrapper"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="cart-drawer-title"
-    class="fixed inset-0 z-50 hidden justify-end"
-  >
-    <div id="cart-drawer-backdrop" class="fixed inset-0 bg-ink/40 backdrop-blur-xs"></div>
-    <div class="relative z-10 flex h-full w-full max-w-md flex-col bg-paper border-l border-line shadow-2xl">
-      <div class="flex items-center justify-between border-b border-line px-6 py-5">
-        <div>
-          <h3 id="cart-drawer-title" class="font-serif text-xl font-medium text-ink">Tu carrito</h3>
-          <p class="text-xs text-ink-subtle mt-0.5">Entrega digital inmediata vía email</p>
-        </div>
-        <button
-          id="cart-drawer-close"
-          type="button"
-          aria-label="Cerrar carrito"
-          class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-ink hover:bg-paper-warm cursor-pointer"
-        >
-          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M5 5L15 15M15 5L5 15" stroke-linecap="round" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Empty Cart State -->
-      <div id="cart-empty-view" class="flex flex-1 flex-col items-center justify-center px-6 text-center">
-        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-paper-warm border border-line text-ink-muted">
-          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M6 7.5H18L19 20H5L6 7.5Z" stroke-linejoin="round" />
-            <path d="M9 7.5V6C9 4.34315 10.3431 3 12 3C13.6569 3 15 4.34315 15 6V7.5" stroke-linecap="round" />
-          </svg>
-        </div>
-        <p class="mt-4 font-serif text-lg font-medium text-ink">Tu carrito está en 0</p>
-        <p class="mt-1.5 text-xs sm:text-sm text-ink-muted max-w-xs">
-          Explorá nuestras plantillas ilustradas o descargá primero la muestra gratuita para probar cómo se edita en Canva.
-        </p>
-        <button
-          id="cart-explore-btn"
-          type="button"
-          class="mt-5 rounded-xl bg-ink px-5 py-2.5 text-xs font-semibold text-paper hover:bg-ink/90 transition-colors cursor-pointer"
-        >
-          Explorar catálogo
-        </button>
-      </div>
-
-      <!-- Populated Cart List -->
-      <div id="cart-items-view" class="hidden flex-1 flex-col justify-between overflow-hidden">
-        <ul id="cart-items-list" class="flex-1 overflow-y-auto divide-y divide-line px-6 py-2"></ul>
-
-        <div class="border-t border-line bg-surface p-6">
-          <div class="flex items-center justify-between text-sm">
-            <span class="text-ink-muted">Subtotal digital</span>
-            <span id="cart-subtotal" class="font-serif text-xl font-medium text-ink">$0 USD</span>
-          </div>
-          <p class="mt-1 text-[11px] text-ink-subtle">
-            Incluye guía rápida de edición y acceso permanente al link de Canva.
-          </p>
-          <button
-            id="cart-checkout-btn"
-            type="button"
-            class="mt-4 w-full rounded-xl bg-terracotta px-5 py-3.5 text-sm font-semibold text-paper hover:bg-terracotta-dark transition-colors cursor-pointer"
-          >
-            Continuar al pago seguro
-          </button>
-          <p id="cart-checkout-feedback" class="hidden mt-2.5 text-center text-xs font-medium text-sage">
-            ¡Listo! En la Fase 2 conectaremos aquí la pasarela de checkout directo.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
 </section>
 
-<script is:inline define:vars={{ serializedTemplates }}>
-  window.__ESTUDIO_TEMPLATES__ = JSON.parse(serializedTemplates);
-</script>
-
 <script>
-  import type { Template } from '../data/templates';
-
-  declare global {
-    interface Window {
-      __ESTUDIO_TEMPLATES__?: Template[];
-    }
-  }
-
-  const allTemplates: Template[] = window.__ESTUDIO_TEMPLATES__ ?? [];
-  const templateMap = new Map<string, Template>(allTemplates.map((t) => [t.id, t]));
-
-  // DOM References - Filtering & Sorting
   const grid = document.getElementById('catalog-grid');
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-template-card]'));
   const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter-btn]'));
@@ -404,23 +208,23 @@ const serializedTemplates = JSON.stringify(templates);
       const isSelected = btn.dataset.filterBtn === activeFilter;
       btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
 
-      btn.classList.toggle('bg-ink', isSelected);
-      btn.classList.toggle('text-paper', isSelected);
-      btn.classList.toggle('border-ink', isSelected);
+      btn.classList.toggle('bg-wine', isSelected);
+      btn.classList.toggle('text-cream', isSelected);
+      btn.classList.toggle('border-wine', isSelected);
       btn.classList.toggle('shadow-2xs', isSelected);
 
       btn.classList.toggle('bg-surface', !isSelected);
-      btn.classList.toggle('text-ink-muted', !isSelected);
-      btn.classList.toggle('border-line', !isSelected);
-      btn.classList.toggle('hover:border-line-strong', !isSelected);
+      btn.classList.toggle('text-muted', !isSelected);
+      btn.classList.toggle('border-border', !isSelected);
+      btn.classList.toggle('hover:border-border-strong', !isSelected);
       btn.classList.toggle('hover:text-ink', !isSelected);
 
       const badge = btn.querySelector<HTMLElement>('[data-filter-count]');
       if (badge) {
-        badge.classList.toggle('bg-paper/20', isSelected);
-        badge.classList.toggle('text-paper', isSelected);
-        badge.classList.toggle('bg-paper-warm', !isSelected);
-        badge.classList.toggle('text-ink-subtle', !isSelected);
+        badge.classList.toggle('bg-cream/20', isSelected);
+        badge.classList.toggle('text-cream', isSelected);
+        badge.classList.toggle('bg-cream', !isSelected);
+        badge.classList.toggle('text-subtle', !isSelected);
       }
     });
   }
@@ -429,7 +233,6 @@ const serializedTemplates = JSON.stringify(templates);
     if (!grid) return;
 
     const normalizedQuery = normalizeText(searchQuery);
-
     const matchingCards: HTMLElement[] = [];
 
     cards.forEach((card) => {
@@ -458,7 +261,6 @@ const serializedTemplates = JSON.stringify(templates);
       }
     });
 
-    // Sort matching cards cleanly
     matchingCards.sort((a, b) => {
       const priceA = Number(a.dataset.price ?? 0);
       const priceB = Number(b.dataset.price ?? 0);
@@ -473,19 +275,17 @@ const serializedTemplates = JSON.stringify(templates);
       if (activeSort === 'price-desc') {
         return priceB - priceA || orderA - orderB;
       }
-      // Featured: bestsellers first, preserving studio editorial order
       return bestB - bestA || orderA - orderB;
     });
 
     matchingCards.forEach((card, idx) => {
       card.classList.remove('catalog-card-enter');
-      void card.offsetWidth; // trigger smooth CSS animation restart
+      void card.offsetWidth;
       card.style.animationDelay = `${idx * 35}ms`;
       card.classList.add('catalog-card-enter');
       grid.appendChild(card);
     });
 
-    // Update counter & empty state
     const count = matchingCards.length;
     if (resultsCountEl) {
       const noun = count === 1 ? 'plantilla' : 'plantillas';
@@ -547,7 +347,6 @@ const serializedTemplates = JSON.stringify(templates);
   resetBtn?.addEventListener('click', resetAllFilters);
   inlineResetBtn?.addEventListener('click', resetAllFilters);
 
-  // Listen to Navbar / Footer category shortcut events
   window.addEventListener('estudio:select-filter', ((event: CustomEvent<{ filter: string }>) => {
     const requested = event.detail?.filter;
     if (!requested) return;
@@ -556,246 +355,11 @@ const serializedTemplates = JSON.stringify(templates);
     applyCatalogState();
   }) as EventListener);
 
-  // ============================================================================
-  // Quick-View Product Detail Modal & Lightweight Cart Drawer
-  // ============================================================================
-  const detailModal = document.getElementById('template-detail-modal');
-  const modalBackdrop = document.getElementById('template-modal-backdrop');
-  const modalCloseBtn = document.getElementById('template-modal-close');
-  const modalMainImage = document.getElementById('modal-main-image') as HTMLImageElement | null;
-  const modalTabCover = document.getElementById('modal-tab-cover');
-  const modalTabHover = document.getElementById('modal-tab-hover');
-  const modalBadges = document.getElementById('modal-badges');
-  const modalCategory = document.getElementById('modal-category');
-  const modalTitle = document.getElementById('modal-template-title');
-  const modalDescription = document.getElementById('modal-description');
-  const modalSlides = document.getElementById('modal-slides');
-  const modalFormat = document.getElementById('modal-format');
-  const modalCanva = document.getElementById('modal-canva');
-  const modalPrice = document.getElementById('modal-price');
-  const modalOriginalPrice = document.getElementById('modal-original-price');
-  const modalPrimaryCta = document.getElementById('modal-primary-cta');
-
-  let currentModalTemplate: Template | null = null;
-  const cartItems: Template[] = [];
-
-  const cartCountBadge = document.getElementById('cart-count');
-  const navbarCartBtn = document.getElementById('navbar-cart-btn');
-  const cartDrawerWrapper = document.getElementById('cart-drawer-wrapper');
-  const cartDrawerBackdrop = document.getElementById('cart-drawer-backdrop');
-  const cartDrawerClose = document.getElementById('cart-drawer-close');
-  const cartEmptyView = document.getElementById('cart-empty-view');
-  const cartItemsView = document.getElementById('cart-items-view');
-  const cartItemsList = document.getElementById('cart-items-list');
-  const cartSubtotal = document.getElementById('cart-subtotal');
-  const cartExploreBtn = document.getElementById('cart-explore-btn');
-  const cartCheckoutBtn = document.getElementById('cart-checkout-btn');
-  const cartCheckoutFeedback = document.getElementById('cart-checkout-feedback');
-
-  function setModalTab(mode: 'cover' | 'hover') {
-    if (!currentModalTemplate || !modalMainImage) return;
-    modalMainImage.src =
-      mode === 'cover' ? currentModalTemplate.coverImage : currentModalTemplate.hoverImage;
-    modalMainImage.alt = currentModalTemplate.title;
-
-    const activeTabClass =
-      'flex-1 rounded-xl border border-ink bg-ink px-3 py-2 text-xs font-semibold text-paper transition-colors cursor-pointer';
-    const inactiveTabClass =
-      'flex-1 rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink-muted hover:text-ink hover:border-line-strong transition-colors cursor-pointer';
-
-    const coverActive = mode === 'cover';
-    if (modalTabCover) modalTabCover.className = coverActive ? activeTabClass : inactiveTabClass;
-    if (modalTabHover) modalTabHover.className = coverActive ? inactiveTabClass : activeTabClass;
+  // Support cross-page filter query parameters (e.g. /?filter=Packs#catalogo from product detail pages)
+  const urlFilter = new URLSearchParams(window.location.search).get('filter');
+  if (urlFilter && filterButtons.some((btn) => btn.dataset.filterBtn === urlFilter)) {
+    activeFilter = urlFilter;
+    updateFilterButtonStyles();
+    applyCatalogState();
   }
-
-  function openDetailModal(id: string) {
-    const tpl = templateMap.get(id);
-    if (!tpl || !detailModal) return;
-    currentModalTemplate = tpl;
-
-    setModalTab('cover');
-
-    if (modalBadges) {
-      const pills: string[] = [];
-      if (tpl.isFree) {
-        pills.push(
-          '<span class="rounded-full bg-sage px-2.5 py-0.5 text-[11px] font-semibold text-paper">Gratis</span>'
-        );
-      } else if (typeof tpl.originalPrice === 'number') {
-        pills.push(
-          `<span class="rounded-full bg-ink px-2.5 py-0.5 text-[11px] font-semibold text-paper">Pack x${tpl.slidesCount}</span>`
-        );
-      }
-      if (tpl.canvaVersion === 'Gratis') {
-        pills.push(
-          '<span class="rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink">Apto Canva Gratis</span>'
-        );
-      } else {
-        pills.push(
-          '<span class="rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink-muted">Canva Pro</span>'
-        );
-      }
-      modalBadges.innerHTML = pills.join('');
-    }
-
-    if (modalCategory) modalCategory.textContent = tpl.category;
-    if (modalTitle) modalTitle.textContent = tpl.title;
-    if (modalDescription) modalDescription.textContent = tpl.shortDescription;
-    if (modalSlides) modalSlides.textContent = `${tpl.slidesCount} diseños`;
-    if (modalFormat) modalFormat.textContent = tpl.format;
-    if (modalCanva) {
-      modalCanva.textContent =
-        tpl.canvaVersion === 'Gratis' ? 'Canva Gratis y Pro' : 'Requiere Canva Pro';
-    }
-
-    if (modalPrice && modalOriginalPrice && modalPrimaryCta) {
-      if (tpl.isFree) {
-        modalPrice.textContent = 'Gratis';
-        modalOriginalPrice.classList.add('hidden');
-        modalPrimaryCta.textContent = 'Descargar muestra gratis';
-      } else {
-        modalPrice.textContent = `$${tpl.price} USD`;
-        if (tpl.originalPrice) {
-          modalOriginalPrice.textContent = `$${tpl.originalPrice}`;
-          modalOriginalPrice.classList.remove('hidden');
-        } else {
-          modalOriginalPrice.classList.add('hidden');
-        }
-        const alreadyInCart = cartItems.some((item) => item.id === tpl.id);
-        modalPrimaryCta.textContent = alreadyInCart
-          ? 'Ver en tu carrito'
-          : `Agregar al carrito — $${tpl.price} USD`;
-      }
-    }
-
-    detailModal.classList.remove('hidden');
-    detailModal.classList.add('flex');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeDetailModal() {
-    if (!detailModal) return;
-    detailModal.classList.add('hidden');
-    detailModal.classList.remove('flex');
-    document.body.style.overflow = '';
-  }
-
-  function renderCart() {
-    if (cartCountBadge) {
-      cartCountBadge.textContent = String(cartItems.length);
-      cartCountBadge.classList.add('scale-110');
-      setTimeout(() => cartCountBadge.classList.remove('scale-110'), 180);
-    }
-
-    const isEmpty = cartItems.length === 0;
-    cartEmptyView?.classList.toggle('hidden', !isEmpty);
-    cartEmptyView?.classList.toggle('flex', isEmpty);
-    cartItemsView?.classList.toggle('hidden', isEmpty);
-    cartItemsView?.classList.toggle('flex', !isEmpty);
-    cartCheckoutFeedback?.classList.add('hidden');
-
-    if (!isEmpty && cartItemsList && cartSubtotal) {
-      cartItemsList.innerHTML = cartItems
-        .map(
-          (item) => `
-          <li class="flex items-center gap-3.5 py-3.5">
-            <img src="${item.coverImage}" alt="${item.title}" class="h-14 w-18 shrink-0 rounded-lg object-cover border border-line" />
-            <div class="min-w-0 flex-1">
-              <p class="truncate font-serif text-sm font-medium text-ink">${item.title}</p>
-              <p class="text-xs text-ink-subtle">${item.slidesCount} diseños · Canva ${item.canvaVersion}</p>
-              <p class="mt-0.5 text-xs font-semibold text-ink">$${item.price} USD</p>
-            </div>
-            <button
-              type="button"
-              data-remove-cart="${item.id}"
-              aria-label="Quitar ${item.title} del carrito"
-              class="rounded-lg p-1.5 text-xs text-ink-subtle hover:bg-paper-warm hover:text-ink cursor-pointer"
-            >
-              Quitar
-            </button>
-          </li>
-        `
-        )
-        .join('');
-
-      const total = cartItems.reduce((sum, item) => sum + item.price, 0);
-      cartSubtotal.textContent = `$${total} USD`;
-
-      cartItemsList.querySelectorAll<HTMLButtonElement>('[data-remove-cart]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idToRemove = btn.dataset.removeCart;
-          const idx = cartItems.findIndex((i) => i.id === idToRemove);
-          if (idx !== -1) {
-            cartItems.splice(idx, 1);
-            renderCart();
-          }
-        });
-      });
-    }
-  }
-
-  function openCartDrawer() {
-    if (!cartDrawerWrapper) return;
-    cartDrawerWrapper.classList.remove('hidden');
-    cartDrawerWrapper.classList.add('flex');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeCartDrawer() {
-    if (!cartDrawerWrapper) return;
-    cartDrawerWrapper.classList.add('hidden');
-    cartDrawerWrapper.classList.remove('flex');
-    document.body.style.overflow = '';
-  }
-
-  document.querySelectorAll<HTMLElement>('[data-open-detail]').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      const id = trigger.dataset.openDetail;
-      if (id) openDetailModal(id);
-    });
-  });
-
-  modalTabCover?.addEventListener('click', () => setModalTab('cover'));
-  modalTabHover?.addEventListener('click', () => setModalTab('hover'));
-  modalCloseBtn?.addEventListener('click', closeDetailModal);
-  modalBackdrop?.addEventListener('click', closeDetailModal);
-
-  modalPrimaryCta?.addEventListener('click', () => {
-    if (!currentModalTemplate) return;
-    if (currentModalTemplate.isFree) {
-      closeDetailModal();
-      const leadSection = document.getElementById('muestra-gratis');
-      leadSection?.scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => {
-        document.getElementById('lead-email-input')?.focus();
-      }, 450);
-      return;
-    }
-
-    const exists = cartItems.some((item) => item.id === currentModalTemplate?.id);
-    if (!exists) {
-      cartItems.push(currentModalTemplate);
-      renderCart();
-    }
-    closeDetailModal();
-    openCartDrawer();
-  });
-
-  navbarCartBtn?.addEventListener('click', openCartDrawer);
-  cartDrawerClose?.addEventListener('click', closeCartDrawer);
-  cartDrawerBackdrop?.addEventListener('click', closeCartDrawer);
-  cartExploreBtn?.addEventListener('click', () => {
-    closeCartDrawer();
-    document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
-  });
-  cartCheckoutBtn?.addEventListener('click', () => {
-    cartCheckoutFeedback?.classList.remove('hidden');
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      closeDetailModal();
-      closeCartDrawer();
-    }
-  });
 </script>
