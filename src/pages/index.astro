@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import TrustBar from '../components/TrustBar.astro';
+import CatalogSection from '../components/CatalogSection.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import LeadMagnetBanner from '../components/LeadMagnetBanner.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Estudio Ilustrado — Plantillas Ilustradas Editables en Canva"
+  description="Plantillas digitales con ilustraciones hechas a mano, listas para personalizar en minutos en Canva Gratis. Redes sociales, invitaciones, agendas y kits para emprendedores."
+>
+  <Navbar />
+
+  <main id="main-content" class="flex-1">
+    <Hero />
+    <TrustBar />
+    <CatalogSection />
+    <HowItWorks />
+    <LeadMagnetBanner />
+  </main>
+
+  <Footer />
+</Layout>

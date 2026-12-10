@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <filter id="invShadow" x="-8%" y="-8%" width="120%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1C1917" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="#F6F2E9"/>
+  <rect x="24" y="24" width="752" height="552" rx="4" fill="none" stroke="#E2DDD3" stroke-width="1"/>
+
+  <text x="400" y="66" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#1C1917" letter-spacing="1.2">SOBREMESA MEDITERRÁNEA · SUITE DIGITAL</text>
+  <text x="400" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#78716C" letter-spacing="2.2">5 TARJETAS VERTICALES 1080×1920PX PARA WHATSAPP E INSTAGRAM</text>
+
+  <!-- 5 vertical 9:16 cards side by side (124x224 each) -->
+  <!-- Card 1: Portada -->
+  <g transform="translate(52, 140)" filter="url(#invShadow)">
+    <rect width="124" height="232" rx="6" fill="#FAF9F6"/>
+    <ellipse cx="30" cy="34" rx="11" ry="8" transform="rotate(-22 30 34)" fill="#EAB308"/>
+    <path d="M18 28 C24 20, 32 18, 40 20" stroke="#4A6352" stroke-width="1.5" fill="none"/>
+    <ellipse cx="96" cy="198" rx="11" ry="8" transform="rotate(18 96 198)" fill="#EAB308"/>
+    <text x="62" y="96" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" fill="#B85D3B">Sobremesa</text>
+    <text x="62" y="113" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-style="italic" fill="#B85D3B">de Verano</text>
+    <line x1="38" y1="128" x2="86" y2="128" stroke="#E2DCD2"/>
+    <text x="62" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#57534E">DOMINGO 18 · 13:00 HS</text>
+    <text x="62" y="256" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" fill="#78716C" letter-spacing="1.2">01 · INVITACIÓN</text>
+  </g>
+
+  <!-- Card 2: Menú -->
+  <g transform="translate(195, 140)" filter="url(#invShadow)">
+    <rect width="124" height="232" rx="6" fill="#FAF9F6"/>
+    <rect x="10" y="10" width="104" height="212" rx="3" fill="none" stroke="#DCE5EE" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="62" y="52" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-style="italic" fill="#1C1917">El Menú</text>
+    <text x="62" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#57534E">Focaccia &amp; Olivas</text>
+    <text x="62" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#57534E">Pasta al Limone</text>
+    <text x="62" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#57534E">Tarta de Almendras</text>
+    <ellipse cx="62" cy="188" rx="10" ry="7" fill="#EAB308"/>
+    <text x="62" y="256" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" fill="#78716C" letter-spacing="1.2">02 · MENÚ</text>
+  </g>
+
+  <!-- Card 3: Ubicación -->
+  <g transform="translate(338, 140)" filter="url(#invShadow)">
+    <rect width="124" height="232" rx="6" fill="#FAF9F6"/>
+    <text x="62" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1C1917">Cómo Llegar</text>
+    <rect x="18" y="60" width="88" height="96" rx="6" fill="#EFE9DD"/>
+    <path d="M24 132 Q60 100 100 80" stroke="#B85D3B" stroke-width="2" fill="none" stroke-dasharray="3 3"/>
+    <circle cx="72" cy="96" r="6" fill="#B85D3B"/>
+    <rect x="24" y="174" width="76" height="24" rx="12" fill="#B85D3B"/>
+    <text x="62" y="189" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7" fill="#FAF9F6" letter-spacing="1">VER MAPA</text>
+    <text x="62" y="256" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" fill="#78716C" letter-spacing="1.2">03 · UBICACIÓN</text>
+  </g>
+
+  <!-- Card 4: Dresscode & Notas -->
+  <g transform="translate(481, 140)" filter="url(#invShadow)">
+    <rect width="124" height="232" rx="6" fill="#FAF9F6"/>
+    <text x="62" y="48" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1C1917">Detalles</text>
+    <!-- Pitcher illustration -->
+    <circle cx="62" cy="108" r="28" fill="#F4EAD5"/>
+    <path d="M54 88 L70 88 L74 126 C74 132, 50 132, 50 126 Z" fill="#B85D3B"/>
+    <path d="M70 94 C80 94, 80 112, 72 114" stroke="#B85D3B" stroke-width="2.2" fill="none"/>
+    <text x="62" y="164" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#57534E">Lino &amp; Tonos Claros</text>
+    <text x="62" y="180" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#78716C">Al aire libre</text>
+    <text x="62" y="256" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" fill="#78716C" letter-spacing="1.2">04 · DETALLES</text>
+  </g>
+
+  <!-- Card 5: RSVP -->
+  <g transform="translate(624, 140)" filter="url(#invShadow)">
+    <rect width="124" height="232" rx="6" fill="#B85D3B"/>
+    <text x="62" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#FAF9F6">¿Contamos</text>
+    <text x="62" y="106" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#FAF9F6">con vos?</text>
+    <rect x="20" y="142" width="84" height="26" rx="13" fill="#FAF9F6"/>
+    <text x="62" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" font-weight="600" fill="#B85D3B" letter-spacing="1">CONFIRMAR</text>
+    <text x="62" y="256" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" fill="#78716C" letter-spacing="1.2">05 · RSVP LINK</text>
+  </g>
+
+  <!-- Palette -->
+  <g transform="translate(265, 480)">
+    <circle cx="20" cy="14" r="13" fill="#EAB308"/>
+    <circle cx="68" cy="14" r="13" fill="#B85D3B"/>
+    <circle cx="116" cy="14" r="13" fill="#3B5978"/>
+    <circle cx="164" cy="14" r="13" fill="#4A6352"/>
+    <circle cx="212" cy="14" r="13" fill="#FAF9F6" stroke="#D6CFC4"/>
+    <text x="116" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#78716C" letter-spacing="2">INCLUYE ANIMACIONES SUAVES EN CANVA PRO</text>
+  </g>
+</svg>

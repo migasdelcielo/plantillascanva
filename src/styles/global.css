@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-paper: #FAF9F6;
+  --color-paper-warm: #F3EFE8;
+  --color-paper-deep: #E8E2D7;
+  --color-surface: #FFFFFF;
+  --color-line: #E7E5E4;
+  --color-line-strong: #D6D3D1;
+
+  --color-ink: #1C1917;
+  --color-ink-muted: #57534E;
+  --color-ink-subtle: #78716C;
+
+  --color-terracotta: #B85D3B;
+  --color-terracotta-dark: #9A4A2C;
+  --color-terracotta-soft: #F7EBE5;
+
+  --color-sage: #3F5A4A;
+  --color-sage-dark: #2F4538;
+  --color-sage-soft: #E8F0EB;
+
+  --shadow-editorial: 0 12px 32px -12px rgba(28, 25, 23, 0.08), 0 2px 6px -1px rgba(28, 25, 23, 0.04);
+  --shadow-card-hover: 0 20px 40px -15px rgba(28, 25, 23, 0.11), 0 4px 12px -2px rgba(28, 25, 23, 0.05);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-terracotta-soft);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 2px;
+  }
+}
+
+/* Smooth catalog card filtering animation */
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.catalog-card-enter {
+  animation: cardFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hide scrollbar on mobile filter strip while keeping smooth touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,124 @@
+---
+import { withBase } from '../utils/paths';
+---
+
+<section id="muestra-gratis" class="py-16 sm:py-22 scroll-mt-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="overflow-hidden rounded-3xl border border-line bg-paper-warm shadow-(--shadow-editorial)">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+        <!-- Left Preview Artwork -->
+        <div class="lg:col-span-5 p-4 sm:p-6 lg:p-8">
+          <div class="relative overflow-hidden rounded-2xl border border-line bg-surface aspect-[4/3] shadow-sm">
+            <img
+              src={withBase('/images/templates/calma-planner-cover.jpg')}
+              alt="Muestra gratuita: Planner Semanal Ilustrado Calma Diaria editable en Canva"
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-sage px-3 py-1 text-xs font-semibold text-paper shadow-2xs">
+              Regalo de bienvenida · $0
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Lead Magnet Form -->
+        <div class="lg:col-span-7 px-6 pb-8 pt-2 sm:px-10 sm:pb-10 lg:py-12 lg:pr-12">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sage">
+            Probá antes de comprar
+          </p>
+          <h2 class="mt-2 font-serif text-2xl sm:text-3xl lg:text-4xl font-medium tracking-[-0.02em] leading-tight text-ink">
+            Llevate gratis el planner ilustrado <span class="italic font-normal text-terracotta">«Calma Diaria»</span>
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed max-w-xl">
+            Suscribite al correo del estudio y recibí al instante las <strong class="font-semibold text-ink">6 páginas A4 editables en Canva Gratis</strong> (plan semanal, tracker de hábitos y notas con ilustraciones originales) para comprobar lo fácil que es personalizarlas.
+          </p>
+
+          <form
+            id="lead-magnet-form"
+            class="mt-6 max-w-lg"
+            novalidate
+          >
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="flex-1">
+                <label for="lead-email-input" class="sr-only">Tu correo electrónico</label>
+                <input
+                  id="lead-email-input"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="tucorreo@ejemplo.com"
+                  autocomplete="email"
+                  class="w-full rounded-xl border border-line-strong bg-surface px-4 py-3.5 text-sm text-ink placeholder:text-ink-subtle focus:border-terracotta focus:outline-none transition-colors"
+                />
+              </div>
+              <button
+                id="lead-submit-btn"
+                type="submit"
+                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-ink px-6 py-3.5 text-sm font-semibold text-paper hover:bg-terracotta transition-colors cursor-pointer"
+              >
+                <span>Enviar muestra gratis</span>
+                <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+            <p id="lead-form-error" class="hidden mt-2 text-xs font-medium text-terracotta" role="alert">
+              Por favor, ingresá un correo electrónico válido para enviarte el acceso.
+            </p>
+            <p class="mt-3 text-xs text-ink-subtle">
+              Cero spam. Solo recursos ilustrados nuevos y descuentos de lanzamiento. Podés darte de baja en un clic.
+            </p>
+          </form>
+
+          <!-- Instant Confirmation Message -->
+          <div
+            id="lead-form-success"
+            class="hidden mt-6 max-w-lg rounded-2xl border border-sage/30 bg-sage-soft/80 p-4 text-sm text-ink"
+            role="status"
+          >
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage text-paper">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <div>
+                <p class="font-semibold text-ink">¡Tu plantilla gratuita va en camino!</p>
+                <p id="lead-success-detail" class="mt-0.5 text-xs text-ink-muted leading-relaxed">
+                  Revisá tu bandeja de entrada para abrir el link directo de Canva Gratis.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const leadForm = document.getElementById('lead-magnet-form') as HTMLFormElement | null;
+  const emailInput = document.getElementById('lead-email-input') as HTMLInputElement | null;
+  const errorMsg = document.getElementById('lead-form-error');
+  const successBox = document.getElementById('lead-form-success');
+  const successDetail = document.getElementById('lead-success-detail');
+
+  leadForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const email = emailInput?.value.trim() ?? '';
+    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!isValidEmail) {
+      errorMsg?.classList.remove('hidden');
+      emailInput?.focus();
+      return;
+    }
+
+    errorMsg?.classList.add('hidden');
+    leadForm.classList.add('hidden');
+    if (successDetail) {
+      successDetail.textContent = `Enviamos el link editable de «Calma Diaria» a ${email}.`;
+    }
+    successBox?.classList.remove('hidden');
+  });
+</script>

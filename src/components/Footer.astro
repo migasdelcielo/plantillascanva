@@ -1,0 +1,142 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="mt-auto border-t border-line bg-surface">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-line">
+      <!-- Brand & Manifesto -->
+      <div class="md:col-span-5">
+        <a href="#" class="inline-flex items-center gap-2.5 text-ink">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-lg bg-paper-warm border border-line text-terracotta"
+            aria-hidden="true"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M6 19C6 12 10.5 7 18 5C16.5 12.5 12.5 16.5 6 19Z" stroke-linejoin="round" />
+              <path d="M4.5 20.5C8.5 16 12.5 11.5 18 5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="font-serif text-xl font-medium tracking-[-0.02em] text-ink">
+            Estudio <span class="italic font-normal text-terracotta">Ilustrado</span>
+          </span>
+        </a>
+        <p class="mt-4 text-sm text-ink-muted leading-relaxed max-w-sm">
+          Papelería digital y plantillas con ilustraciones hechas a mano para emprendedoras, creadoras de contenido y celebraciones con alma.
+        </p>
+
+        <!-- Social Links (Instagram, TikTok, Pinterest) -->
+        <div class="mt-6 flex items-center gap-2.5">
+          <a
+            id="footer-social-instagram"
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram de Estudio Ilustrado"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-paper text-ink-muted hover:border-terracotta hover:text-terracotta transition-colors"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a
+            id="footer-social-tiktok"
+            href="https://tiktok.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="TikTok de Estudio Ilustrado"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-paper text-ink-muted hover:border-terracotta hover:text-terracotta transition-colors"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M9 12A4 4 0 1 0 13 16V4C13.8 6.4 15.8 8 18.5 8.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a
+            id="footer-social-pinterest"
+            href="https://pinterest.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Pinterest de Estudio Ilustrado"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-paper text-ink-muted hover:border-terracotta hover:text-terracotta transition-colors"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.5 19.5L11.5 11.5M11.5 11.5C11 10.7 11 9.5 12 8.8C13.4 7.8 15.5 8.8 15.3 11.2C15.1 13.2 13.7 14.5 12.2 14.2" stroke-linecap="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Colecciones -->
+      <div class="md:col-span-3">
+        <h3 class="text-xs font-semibold uppercase tracking-[0.15em] text-ink">Colecciones</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-ink-muted">
+          <li>
+            <a href="#catalogo" data-nav-filter="Redes Sociales" class="hover:text-terracotta transition-colors">
+              Redes Sociales
+            </a>
+          </li>
+          <li>
+            <a href="#catalogo" data-nav-filter="Invitaciones" class="hover:text-terracotta transition-colors">
+              Invitaciones Digitales
+            </a>
+          </li>
+          <li>
+            <a href="#catalogo" data-nav-filter="Planners" class="hover:text-terracotta transition-colors">
+              Planners &amp; Agendas
+            </a>
+          </li>
+          <li>
+            <a href="#catalogo" data-nav-filter="Emprendedores" class="hover:text-terracotta transition-colors">
+              Kits Emprendedores
+            </a>
+          </li>
+          <li>
+            <a href="#catalogo" data-nav-filter="Packs" class="hover:text-terracotta transition-colors">
+              Packs con descuento
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Ayuda & Estudio -->
+      <div class="md:col-span-4">
+        <h3 class="text-xs font-semibold uppercase tracking-[0.15em] text-ink">Enlaces Rápidos</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-ink-muted">
+          <li>
+            <a href="#como-funciona" class="hover:text-terracotta transition-colors">
+              Cómo funciona la entrega
+            </a>
+          </li>
+          <li>
+            <a href="#muestra-gratis" class="hover:text-terracotta transition-colors">
+              Descargar muestra gratuita
+            </a>
+          </li>
+          <li>
+            <a href="#catalogo" data-nav-filter="Gratis" class="hover:text-terracotta transition-colors">
+              Compatibles con Canva Gratis
+            </a>
+          </li>
+        </ul>
+
+        <!-- Trust Note -->
+        <div class="mt-5 rounded-xl bg-paper p-3.5 border border-line text-xs text-ink-muted leading-relaxed">
+          ¿Dudas con tu edición? Todos los pedidos incluyen una guía paso a paso en español para personalizar tu plantilla desde cero.
+        </div>
+      </div>
+    </div>
+
+    <!-- Legal Disclaimer & Copyright -->
+    <div class="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-ink-subtle">
+      <p class="max-w-2xl leading-relaxed">
+        <strong class="font-medium text-ink-muted">Aviso legal:</strong> Estudio Ilustrado es un estudio independiente y no está afiliado, patrocinado ni respaldado por Canva. Todos son diseños e ilustraciones originales creados para editarse en la plataforma.
+      </p>
+      <p class="shrink-0">
+        © {currentYear} Estudio Ilustrado. Todos los derechos reservados.
+      </p>
+    </div>
+  </div>
+</footer>

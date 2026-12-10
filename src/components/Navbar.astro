@@ -1,0 +1,221 @@
+---
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-40 w-full bg-paper/90 backdrop-blur-md border-b border-line/90 transition-colors"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 sm:h-18 items-center justify-between gap-4">
+      <!-- Brand Typographic Logo -->
+      <a
+        id="navbar-logo"
+        href="#"
+        class="group inline-flex items-center gap-2.5 text-ink focus:outline-none"
+        aria-label="Estudio Ilustrado - Ir al inicio"
+      >
+        <span
+          class="flex h-8 w-8 items-center justify-center rounded-lg bg-paper-warm border border-line text-terracotta transition-transform duration-300 group-hover:-rotate-6"
+          aria-hidden="true"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M6 19C6 12 10.5 7 18 5C16.5 12.5 12.5 16.5 6 19Z" stroke-linejoin="round" />
+            <path d="M4.5 20.5C8.5 16 12.5 11.5 18 5" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="flex flex-col">
+          <span class="font-serif text-xl sm:text-[1.35rem] font-medium tracking-[-0.02em] leading-none text-ink">
+            Estudio <span class="italic font-normal text-terracotta">Ilustrado</span>
+          </span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a
+          id="nav-link-catalogo"
+          href="#catalogo"
+          data-nav-filter="Todas"
+          class="rounded-lg px-3.5 py-2 text-sm font-medium text-ink-muted hover:text-ink hover:bg-paper-warm/70 transition-colors"
+        >
+          Catálogo
+        </a>
+        <a
+          id="nav-link-packs"
+          href="#catalogo"
+          data-nav-filter="Packs"
+          class="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium text-ink-muted hover:text-ink hover:bg-paper-warm/70 transition-colors"
+        >
+          Packs
+          <span class="rounded bg-terracotta-soft px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-terracotta">
+            Ahorro
+          </span>
+        </a>
+        <a
+          id="nav-link-gratis"
+          href="#catalogo"
+          data-nav-filter="Gratis"
+          class="rounded-lg px-3.5 py-2 text-sm font-medium text-ink-muted hover:text-ink hover:bg-paper-warm/70 transition-colors"
+        >
+          Gratis
+        </a>
+        <a
+          id="nav-link-como-funciona"
+          href="#como-funciona"
+          class="rounded-lg px-3.5 py-2 text-sm font-medium text-ink-muted hover:text-ink hover:bg-paper-warm/70 transition-colors"
+        >
+          Cómo funciona
+        </a>
+      </nav>
+
+      <!-- Right Actions: Cart + Mobile Menu Trigger -->
+      <div class="flex items-center gap-2">
+        <button
+          id="navbar-cart-btn"
+          type="button"
+          aria-label="Abrir carrito de compras"
+          aria-haspopup="dialog"
+          class="group relative inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink shadow-2xs hover:border-line-strong hover:bg-paper-warm/40 transition-all cursor-pointer"
+        >
+          <svg
+            class="h-4 w-4 text-ink-muted group-hover:text-ink transition-colors"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            aria-hidden="true"
+          >
+            <path d="M6 7.5H18L19 20H5L6 7.5Z" stroke-linejoin="round" />
+            <path d="M9 7.5V6C9 4.34315 10.3431 3 12 3C13.6569 3 15 4.34315 15 6V7.5" stroke-linecap="round" />
+          </svg>
+          <span class="hidden sm:inline text-xs font-semibold tracking-wide text-ink">Carrito</span>
+          <span
+            id="cart-count"
+            class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1.5 text-[11px] font-semibold leading-none text-paper transition-transform duration-200"
+          >
+            0
+          </span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="mobile-menu-panel"
+          class="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink hover:bg-paper-warm/60 transition-colors cursor-pointer"
+        >
+          <svg
+            id="mobile-menu-icon-open"
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            aria-hidden="true"
+          >
+            <path d="M4 7H20M4 12H20M4 17H14" stroke-linecap="round" />
+          </svg>
+          <svg
+            id="mobile-menu-icon-close"
+            class="hidden h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            aria-hidden="true"
+          >
+            <path d="M6 6L18 18M18 6L6 18" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Panel -->
+  <div
+    id="mobile-menu-panel"
+    class="hidden md:hidden border-t border-line bg-paper px-4 pt-3 pb-5 shadow-lg"
+  >
+    <nav aria-label="Navegación móvil" class="flex flex-col gap-1">
+      <a
+        id="mobile-link-catalogo"
+        href="#catalogo"
+        data-nav-filter="Todas"
+        class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink hover:bg-paper-warm transition-colors"
+      >
+        <span>Catálogo completo</span>
+        <span class="text-xs text-ink-subtle">8 diseños</span>
+      </a>
+      <a
+        id="mobile-link-packs"
+        href="#catalogo"
+        data-nav-filter="Packs"
+        class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink hover:bg-paper-warm transition-colors"
+      >
+        <span>Packs con descuento</span>
+        <span class="rounded bg-terracotta-soft px-2 py-0.5 text-[11px] font-semibold text-terracotta">-37%</span>
+      </a>
+      <a
+        id="mobile-link-gratis"
+        href="#catalogo"
+        data-nav-filter="Gratis"
+        class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink hover:bg-paper-warm transition-colors"
+      >
+        <span>Recursos Gratis</span>
+        <span class="rounded bg-sage-soft px-2 py-0.5 text-[11px] font-semibold text-sage">Freebie</span>
+      </a>
+      <a
+        id="mobile-link-como-funciona"
+        href="#como-funciona"
+        class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink hover:bg-paper-warm transition-colors"
+      >
+        <span>Cómo funciona</span>
+        <span class="text-xs text-ink-subtle">3 pasos</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const menuPanel = document.getElementById('mobile-menu-panel');
+  const iconOpen = document.getElementById('mobile-menu-icon-open');
+  const iconClose = document.getElementById('mobile-menu-icon-close');
+
+  function closeMobileMenu() {
+    if (!menuBtn || !menuPanel || !iconOpen || !iconClose) return;
+    menuPanel.classList.add('hidden');
+    iconOpen.classList.remove('hidden');
+    iconClose.classList.add('hidden');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  menuBtn?.addEventListener('click', () => {
+    const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+    if (isExpanded) {
+      closeMobileMenu();
+    } else {
+      menuPanel?.classList.remove('hidden');
+      iconOpen?.classList.add('hidden');
+      iconClose?.classList.remove('hidden');
+      menuBtn.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  // Connect Navbar filter shortcuts (Catálogo, Packs, Gratis) directly to CatalogSection
+  document.querySelectorAll<HTMLAnchorElement>('[data-nav-filter]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const targetFilter = link.dataset.navFilter;
+      closeMobileMenu();
+      if (targetFilter) {
+        window.dispatchEvent(
+          new CustomEvent('estudio:select-filter', { detail: { filter: targetFilter } })
+        );
+      }
+    });
+  });
+
+  document.getElementById('mobile-link-como-funciona')?.addEventListener('click', closeMobileMenu);
+</script>

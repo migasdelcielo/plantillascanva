@@ -1,0 +1,70 @@
+---
+const trustItems = [
+  {
+    title: 'Acceso inmediato',
+    subtitle: 'Link directo apenas completás tu pedido',
+    icon: 'bolt',
+  },
+  {
+    title: 'Editables en Canva Gratis',
+    subtitle: 'Sin pagar suscripciones adicionales',
+    icon: 'sparkles',
+  },
+  {
+    title: 'Ilustraciones originales',
+    subtitle: 'Arte de autor pintado en nuestro estudio',
+    icon: 'brush',
+  },
+  {
+    title: 'Editá desde celu o PC',
+    subtitle: 'Compatible con navegador y app móvil',
+    icon: 'devices',
+  },
+] as const;
+---
+
+<section aria-label="Garantías de confianza" class="border-y border-line bg-paper-warm/60">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-7">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-6 gap-x-4 sm:gap-x-8">
+      {
+        trustItems.map((item) => (
+          <div class="flex items-start sm:items-center gap-3 sm:gap-3.5">
+            <div
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface border border-line text-terracotta shadow-2xs"
+              aria-hidden="true"
+            >
+              {item.icon === 'bolt' && (
+                <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                  <path d="M13 3L5.5 13.5H12L11 21L18.5 10.5H12L13 3Z" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              )}
+              {item.icon === 'sparkles' && (
+                <svg class="h-4.5 w-4.5 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                  <path d="M9 12.5L11.2 14.7L15.5 9.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="12" cy="12" r="8.5" />
+                </svg>
+              )}
+              {item.icon === 'brush' && (
+                <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                  <path d="M18.5 4.5C19.6 5.6 19.6 7.4 18.5 8.5L11 16L7.5 16.5L8 13L15.5 5.5C16.6 4.4 17.4 3.4 18.5 4.5Z" stroke-linejoin="round" />
+                  <path d="M5 19.5C5.8 18.2 6.8 17.8 8 18.5C9 19.1 8.8 20.5 7 20.8C5.8 21 4.6 20.2 5 19.5Z" stroke-linejoin="round" />
+                </svg>
+              )}
+              {item.icon === 'devices' && (
+                <svg class="h-4.5 w-4.5 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                  <rect x="3" y="5" width="13" height="10" rx="1.8" />
+                  <path d="M7 18.5H12" stroke-linecap="round" />
+                  <rect x="15.5" y="9.5" width="5.5" height="9.5" rx="1.4" fill="#FAF9F6" />
+                </svg>
+              )}
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs sm:text-sm font-semibold text-ink leading-snug">{item.title}</p>
+              <p class="mt-0.5 text-[11px] sm:text-xs text-ink-subtle leading-snug">{item.subtitle}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

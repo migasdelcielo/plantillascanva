@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <filter id="sheetShadow" x="-8%" y="-8%" width="120%" height="124%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1C1917" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="#F5F1E9"/>
+  <rect x="24" y="24" width="752" height="552" rx="4" fill="none" stroke="#E2DDD3" stroke-width="1"/>
+
+  <text x="400" y="62" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#1C1917" letter-spacing="1.2">BITÁCORA CREATIVA · PÁGINAS INCLUIDAS</text>
+  <text x="400" y="82" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#78716C" letter-spacing="2.2">18 PÁGINAS A4 + STICKERS BOTÁNICOS EDITABLES</text>
+
+  <!-- 6 A4 portrait pages in one clean 6-card or 3x2 grid (146x186 each) -->
+  <!-- Page 1: Portada Anual -->
+  <g transform="translate(115, 105)" filter="url(#sheetShadow)">
+    <rect width="158" height="194" rx="4" fill="#FAF9F6"/>
+    <rect x="14" y="14" width="130" height="166" rx="2" fill="none" stroke="#E6DFD3"/>
+    <text x="79" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#1C1917">Bitácora</text>
+    <text x="79" y="81" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-style="italic" fill="#B85D3B">Creativa</text>
+    <circle cx="79" cy="122" r="22" fill="#EFE6DA"/>
+    <path d="M79 140 L79 102 M79 124 C70 118, 67 112, 67 112 M79 116 C88 110, 91 105, 91 105" stroke="#3F5A4A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <text x="79" y="166" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7" fill="#78716C" letter-spacing="1.5">PORTADA ILUSTRADA</text>
+  </g>
+
+  <!-- Page 2: Vista Mensual -->
+  <g transform="translate(321, 105)" filter="url(#sheetShadow)">
+    <rect width="158" height="194" rx="4" fill="#FAF9F6"/>
+    <text x="79" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#1C1917">Mapa Mensual</text>
+    <!-- Calendar grid -->
+    <g stroke="#E2DCD2" stroke-width="0.9" fill="none">
+      <rect x="18" y="44" width="122" height="100"/>
+      <line x1="18" y1="64" x2="140" y2="64"/>
+      <line x1="18" y1="84" x2="140" y2="84"/>
+      <line x1="18" y1="104" x2="140" y2="104"/>
+      <line x1="18" y1="124" x2="140" y2="124"/>
+      <line x1="42" y1="44" x2="42" y2="144"/>
+      <line x1="66" y1="44" x2="66" y2="144"/>
+      <line x1="91" y1="44" x2="91" y2="144"/>
+      <line x1="115" y1="44" x2="115" y2="144"/>
+    </g>
+    <rect x="20" y="154" width="118" height="22" rx="3" fill="#EFE7DC"/>
+    <text x="79" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7" fill="#78716C" letter-spacing="1.2">METAS DEL MES</text>
+  </g>
+
+  <!-- Page 3: Finanzas Creativas -->
+  <g transform="translate(527, 105)" filter="url(#sheetShadow)">
+    <rect width="158" height="194" rx="4" fill="#FAF9F6"/>
+    <text x="79" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#1C1917">Balance &amp; Proyectos</text>
+    <rect x="18" y="42" width="56" height="32" rx="3" fill="#E4ECE6"/>
+    <rect x="84" y="42" width="56" height="32" rx="3" fill="#F2E2D9"/>
+    <text x="46" y="61" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#3F5A4A">Ingresos</text>
+    <text x="112" y="61" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#B85D3B">Gastos</text>
+    <g stroke="#E5E0D8" stroke-width="1">
+      <line x1="18" y1="90" x2="140" y2="90"/>
+      <line x1="18" y1="106" x2="140" y2="106"/>
+      <line x1="18" y1="122" x2="140" y2="122"/>
+      <line x1="18" y1="138" x2="140" y2="138"/>
+      <line x1="18" y1="154" x2="140" y2="154"/>
+    </g>
+    <text x="79" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7" fill="#78716C" letter-spacing="1.2">CONTROL FINANCIERO</text>
+  </g>
+
+  <!-- Row 2 -->
+  <!-- Page 4: Mapa de Metas -->
+  <g transform="translate(115, 322)" filter="url(#sheetShadow)">
+    <rect width="158" height="194" rx="4" fill="#FAF9F6"/>
+    <text x="79" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#1C1917">Visión Trimestral</text>
+    <rect x="18" y="44" width="56" height="54" rx="4" fill="#F4F0E8" stroke="#E2DCD2"/>
+    <rect x="84" y="44" width="56" height="54" rx="4" fill="#F4F0E8" stroke="#E2DCD2"/>
+    <rect x="18" y="106" width="56" height="54" rx="4" fill="#F4F0E8" stroke="#E2DCD2"/>
+    <rect x="84" y="106" width="56" height="54" rx="4" fill="#F4F0E8" stroke="#E2DCD2"/>
+    <text x="46" y="74" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#B85D3B">Q1</text>
+    <text x="112" y="74" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#3F5A4A">Q2</text>
+    <text x="46" y="136" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#3F5A4A">Q3</text>
+    <text x="112" y="136" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#B85D3B">Q4</text>
+    <text x="79" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7" fill="#78716C" letter-spacing="1.2">OBJETIVOS ANUALES</text>
+  </g>
+
+  <!-- Page 5: Stickers Botánicos -->
+  <g transform="translate(321, 322)" filter="url(#sheetShadow)">
+    <rect width="158" height="194" rx="4" fill="#FAF9F6"/>
+    <text x="79" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#1C1917">Stickers Digitales</text>
+    <circle cx="48" cy="68" r="18" fill="#F2E2D9"/>
+    <circle cx="110" cy="68" r="18" fill="#E4ECE6"/>
+    <rect x="30" y="102" width="98" height="20" rx="10" fill="#B85D3B"/>
+    <text x="79" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#FAF9F6" letter-spacing="1">PRIORIDAD</text>
+    <rect x="30" y="130" width="98" height="20" rx="10" fill="#3F5A4A"/>
+    <text x="79" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#FAF9F6" letter-spacing="1">IDEA CLAVE</text>
+    <text x="79" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7" fill="#78716C" letter-spacing="1.2">+40 VIÑETAS PNG</text>
+  </g>
+
+  <!-- Page 6: Bitácora de Ideas -->
+  <g transform="translate(527, 322)" filter="url(#sheetShadow)">
+    <rect width="158" height="194" rx="4" fill="#FAF9F6"/>
+    <text x="79" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#1C1917">Notas &amp; Bocetos</text>
+    <!-- Dotted grid -->
+    <g fill="#C7BFB3">
+      <circle cx="30" cy="54" r="1.2"/><circle cx="54" cy="54" r="1.2"/><circle cx="78" cy="54" r="1.2"/><circle cx="102" cy="54" r="1.2"/><circle cx="126" cy="54" r="1.2"/>
+      <circle cx="30" cy="76" r="1.2"/><circle cx="54" cy="76" r="1.2"/><circle cx="78" cy="76" r="1.2"/><circle cx="102" cy="76" r="1.2"/><circle cx="126" cy="76" r="1.2"/>
+      <circle cx="30" cy="98" r="1.2"/><circle cx="54" cy="98" r="1.2"/><circle cx="78" cy="98" r="1.2"/><circle cx="102" cy="98" r="1.2"/><circle cx="126" cy="98" r="1.2"/>
+      <circle cx="30" cy="120" r="1.2"/><circle cx="54" cy="120" r="1.2"/><circle cx="78" cy="120" r="1.2"/><circle cx="102" cy="120" r="1.2"/><circle cx="126" cy="120" r="1.2"/>
+      <circle cx="30" cy="142" r="1.2"/><circle cx="54" cy="142" r="1.2"/><circle cx="78" cy="142" r="1.2"/><circle cx="102" cy="142" r="1.2"/><circle cx="126" cy="142" r="1.2"/>
+    </g>
+    <text x="79" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7" fill="#78716C" letter-spacing="1.2">IMPRIMIBLE &amp; IPAD</text>
+  </g>
+
+  <text x="400" y="556" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#78716C" letter-spacing="2">APTO CANVA GRATIS · FORMATO A4 Y TABLET DIGITAL</text>
+</svg>
