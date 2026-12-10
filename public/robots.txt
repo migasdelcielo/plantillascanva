@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /gracias
+Disallow: /checkout/
+
+Sitemap: https://aricanvas.com/sitemap-index.xml

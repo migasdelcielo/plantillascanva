@@ -43,8 +43,17 @@ export interface Template {
   title: string;
   subtitle: string;
   category: TemplateCategory;
-  price: number;
-  originalPrice?: number;
+  /** Precio explícito en pesos argentinos (cobro local vía Mercado Pago o transferencia). */
+  priceArs: number;
+  originalPriceArs?: number;
+  /** Precio explícito en dólares (cobro internacional vía Lemon Squeezy). */
+  priceUsd: number;
+  originalPriceUsd?: number;
+  /**
+   * URL pública del checkout de Lemon Squeezy para este producto.
+   * Las URLs que contienen "REEMPLAZAR" se tratan como placeholder (modo demo).
+   */
+  lemonSqueezyUrl?: string;
   isFree: boolean;
   isBestseller: boolean;
   canvaVersion: CanvaVersion;
@@ -105,8 +114,11 @@ export const templates: Template[] = [
     title: 'Botánica Editorial — Pack Redes',
     subtitle: 'Posts, carruseles e historias con gouache orgánico pintado a mano',
     category: 'Redes Sociales',
-    price: 24,
-    originalPrice: 38,
+    priceArs: 28900,
+    originalPriceArs: 45900,
+    priceUsd: 24,
+    originalPriceUsd: 38,
+    lemonSqueezyUrl: 'https://aricanvas.lemonsqueezy.com/buy/REEMPLAZAR-tpl-01',
     isFree: false,
     isBestseller: true,
     canvaVersion: 'Gratis',
@@ -185,7 +197,9 @@ export const templates: Template[] = [
     title: 'Jardín Secreto — Suite de Invitación',
     subtitle: 'Papelería digital e imprimible con acuarela silvestre y mapa ilustrado',
     category: 'Invitaciones',
-    price: 16,
+    priceArs: 19900,
+    priceUsd: 16,
+    lemonSqueezyUrl: 'https://aricanvas.lemonsqueezy.com/buy/REEMPLAZAR-tpl-02',
     isFree: false,
     isBestseller: true,
     canvaVersion: 'Gratis',
@@ -264,7 +278,8 @@ export const templates: Template[] = [
     title: 'Calma Diaria — Planner Semanal',
     subtitle: 'Organizador semanal, seguimiento de hábitos y notas con viñetas de autor',
     category: 'Planners',
-    price: 0,
+    priceArs: 0,
+    priceUsd: 0,
     isFree: true,
     isBestseller: false,
     canvaVersion: 'Gratis',
@@ -345,8 +360,11 @@ export const templates: Template[] = [
     title: 'Atelier — Kit Branding & Precios',
     subtitle: 'Lista de precios, tarjetas de agradecimiento, packaging y guía visual',
     category: 'Emprendedores',
-    price: 29,
-    originalPrice: 46,
+    priceArs: 34900,
+    originalPriceArs: 54900,
+    priceUsd: 29,
+    originalPriceUsd: 46,
+    lemonSqueezyUrl: 'https://aricanvas.lemonsqueezy.com/buy/REEMPLAZAR-tpl-04',
     isFree: false,
     isBestseller: true,
     canvaVersion: 'Gratis',
@@ -425,7 +443,9 @@ export const templates: Template[] = [
     title: 'Terracota Studio — Pitch & Portfolio',
     subtitle: 'Presentación creativa con ilustraciones lineales y grillas limpias',
     category: 'Presentaciones',
-    price: 22,
+    priceArs: 26900,
+    priceUsd: 22,
+    lemonSqueezyUrl: 'https://aricanvas.lemonsqueezy.com/buy/REEMPLAZAR-tpl-05',
     isFree: false,
     isBestseller: false,
     canvaVersion: 'Gratis',
@@ -495,7 +515,9 @@ export const templates: Template[] = [
     title: 'Bitácora Creativa — Agenda & Finanzas',
     subtitle: 'Planificador mensual sin fechas, control de proyectos y stickers digitales',
     category: 'Planners',
-    price: 18,
+    priceArs: 21900,
+    priceUsd: 18,
+    lemonSqueezyUrl: 'https://aricanvas.lemonsqueezy.com/buy/REEMPLAZAR-tpl-06',
     isFree: false,
     isBestseller: false,
     canvaVersion: 'Gratis',
@@ -564,7 +586,9 @@ export const templates: Template[] = [
     title: 'Sobremesa Mediterránea — Invitación',
     subtitle: 'Tarjetas verticales animables con limones en gouache y cerámica',
     category: 'Invitaciones',
-    price: 14,
+    priceArs: 16900,
+    priceUsd: 14,
+    lemonSqueezyUrl: 'https://aricanvas.lemonsqueezy.com/buy/REEMPLAZAR-tpl-07',
     isFree: false,
     isBestseller: false,
     canvaVersion: 'Pro',
@@ -640,7 +664,9 @@ export const templates: Template[] = [
     title: 'Narrativa Visual — Carruseles Continuos',
     subtitle: 'Secuencias educativas donde la ilustración fluye de una tarjeta a otra',
     category: 'Redes Sociales',
-    price: 19,
+    priceArs: 22900,
+    priceUsd: 19,
+    lemonSqueezyUrl: 'https://aricanvas.lemonsqueezy.com/buy/REEMPLAZAR-tpl-08',
     isFree: false,
     isBestseller: true,
     canvaVersion: 'Gratis',
@@ -714,9 +740,21 @@ export function getRelatedTemplates(current: Template, limit = 3): Template[] {
     .sort((a, b) => {
       const sameCatA = a.category === current.category ? 2 : 0;
       const sameCatB = b.category === current.category ? 2 : 0;
-      const bundleA = typeof a.originalPrice === 'number' ? 1 : 0;
-      const bundleB = typeof b.originalPrice === 'number' ? 1 : 0;
+      const bundleA = typeof a.originalPriceUsd === 'number' ? 1 : 0;
+      const bundleB = typeof b.originalPriceUsd === 'number' ? 1 : 0;
       return sameCatB + bundleB - (sameCatA + bundleA);
     })
     .slice(0, limit);
+}
+
+export function getTemplateById(id: string): Template | undefined {
+  return templates.find((template) => template.id === id);
+}
+
+export function isBundle(template: Template): boolean {
+  return typeof template.originalPriceUsd === 'number' || typeof template.originalPriceArs === 'number';
+}
+
+export function isPlaceholderCheckoutUrl(url: string | undefined): boolean {
+  return !url || url.includes('REEMPLAZAR');
 }

@@ -29,7 +29,7 @@ const freebieDetailHref = withBase('/plantillas/calma-diaria-planner-gratuito');
           </h2>
 
           <p class="mt-4 text-sm sm:text-base text-cream/85 leading-relaxed max-w-xl">
-            Comprobá vos misma lo fácil que es editar nuestras plantillas en Canva sin saber diseñar. Te enviamos al instante las{' '}
+            Comprobá vos misma lo fácil que es editar nuestras plantillas de AriCanvas sin saber diseñar. Te enviamos al instante las{' '}
             <strong class="font-semibold text-cream">6 páginas A4 de «Calma Diaria»</strong> (plan semanal, tracker de hábitos, comidas y notas ilustradas).
           </p>
 
@@ -50,9 +50,9 @@ const freebieDetailHref = withBase('/plantillas/calma-diaria-planner-gratuito');
               <button
                 id="lead-submit-btn"
                 type="submit"
-                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-cream px-6 py-3.5 text-sm font-bold text-wine shadow-sm hover:bg-cream-warm active:translate-y-px transition-all cursor-pointer"
+                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-cream px-6 py-3.5 text-sm font-bold text-wine shadow-sm hover:bg-cream-warm active:translate-y-px disabled:opacity-65 disabled:cursor-wait transition-all cursor-pointer"
               >
-                <span>Recibir muestra gratis</span>
+                <span id="lead-submit-label">Recibir muestra gratis</span>
                 <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                   <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
@@ -125,26 +125,58 @@ const freebieDetailHref = withBase('/plantillas/calma-diaria-planner-gratuito');
 <script>
   const leadForm = document.getElementById('lead-magnet-form') as HTMLFormElement | null;
   const emailInput = document.getElementById('lead-email-input') as HTMLInputElement | null;
+  const submitBtn = document.getElementById('lead-submit-btn') as HTMLButtonElement | null;
+  const submitLabel = document.getElementById('lead-submit-label');
   const errorMsg = document.getElementById('lead-form-error');
   const successBox = document.getElementById('lead-form-success');
   const successDetail = document.getElementById('lead-success-detail');
 
-  leadForm?.addEventListener('submit', (event) => {
+  leadForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const email = emailInput?.value.trim() ?? '';
     const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
     if (!isValidEmail) {
-      errorMsg?.classList.remove('hidden');
+      if (errorMsg) {
+        errorMsg.textContent = 'Ingresá un correo electrónico válido para que podamos enviarte el link de Canva.';
+        errorMsg.classList.remove('hidden');
+      }
       emailInput?.focus();
       return;
     }
 
     errorMsg?.classList.add('hidden');
-    leadForm.classList.add('hidden');
-    if (successDetail) {
-      successDetail.textContent = `Enviamos el link editable de «Calma Diaria» a ${email}.`;
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitLabel) submitLabel.textContent = 'Enviando...';
+
+    try {
+      const response = await fetch('/api/leads/subscribe', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email, source: 'home-lead-magnet' }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as { message?: string; error?: string };
+
+      if (!response.ok) {
+        throw new Error(data.error ?? 'No pudimos registrar tu correo. Intentá de nuevo en unos segundos.');
+      }
+
+      leadForm.classList.add('hidden');
+      if (successDetail) {
+        successDetail.textContent =
+          data.message ?? `Enviamos el link editable de «Calma Diaria» a ${email}.`;
+      }
+      successBox?.classList.remove('hidden');
+    } catch (error) {
+      if (errorMsg) {
+        errorMsg.textContent =
+          error instanceof Error ? error.message : 'Ocurrió un error inesperado al enviar tu solicitud.';
+        errorMsg.classList.remove('hidden');
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitLabel) submitLabel.textContent = 'Recibir muestra gratis';
     }
-    successBox?.classList.remove('hidden');
   });
 </script>

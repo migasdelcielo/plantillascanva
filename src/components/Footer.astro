@@ -15,13 +15,10 @@ const homeHref = withBase('/');
             class="flex h-8 w-8 items-center justify-center rounded-lg bg-wine-dark border border-cream/25 text-cream"
             aria-hidden="true"
           >
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-              <path d="M6 19C6 12 10.5 7 18 5C16.5 12.5 12.5 16.5 6 19Z" stroke-linejoin="round" />
-              <path d="M4.5 20.5C8.5 16 12.5 11.5 18 5" stroke-linecap="round" />
-            </svg>
+            <span class="font-serif text-sm font-semibold tracking-tight leading-none">AC</span>
           </span>
-          <span class="font-serif text-2xl font-semibold tracking-[-0.02em] text-cream">
-            Estudio <span class="italic font-normal text-cream-warm">Ilustrado</span>
+          <span class="inline-flex items-baseline leading-none text-cream">
+            <span class="font-serif text-2xl font-semibold tracking-[-0.02em]">Ari</span><span class="font-script text-[1.9rem] font-normal text-cream-warm -ml-0.5 leading-none">Canvas</span>
           </span>
         </a>
         <p class="mt-4 text-sm text-cream/80 leading-relaxed max-w-sm">
@@ -35,7 +32,7 @@ const homeHref = withBase('/');
             href="https://instagram.com"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Instagram de Estudio Ilustrado"
+            aria-label="Instagram de AriCanvas"
             class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-cream/25 bg-wine-dark/50 text-cream/90 hover:bg-cream hover:text-wine transition-colors"
           >
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
@@ -49,7 +46,7 @@ const homeHref = withBase('/');
             href="https://tiktok.com"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="TikTok de Estudio Ilustrado"
+            aria-label="TikTok de AriCanvas"
             class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-cream/25 bg-wine-dark/50 text-cream/90 hover:bg-cream hover:text-wine transition-colors"
           >
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
@@ -61,7 +58,7 @@ const homeHref = withBase('/');
             href="https://pinterest.com"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Pinterest de Estudio Ilustrado"
+            aria-label="Pinterest de AriCanvas"
             class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-cream/25 bg-wine-dark/50 text-cream/90 hover:bg-cream hover:text-wine transition-colors"
           >
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
@@ -124,9 +121,9 @@ const homeHref = withBase('/');
         </ul>
       </div>
 
-      <!-- Ayuda & Estudio -->
+      <!-- Ayuda & Legal -->
       <div class="md:col-span-4">
-        <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-cream-warm">Enlaces Rápidos</h3>
+        <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-cream-warm">Enlaces &amp; Legal</h3>
         <ul class="mt-4 space-y-2.5 text-sm text-cream/85">
           <li>
             <a href={`${homeHref}#como-funciona`} class="hover:text-cream hover:underline underline-offset-4 transition-colors">
@@ -143,18 +140,27 @@ const homeHref = withBase('/');
           </li>
           <li>
             <a
-              href={`${homeHref}?filter=Gratis#catalogo`}
-              data-nav-filter="Gratis"
+              id="footer-link-terms"
+              href={withBase('/licencia-y-terminos')}
               class="hover:text-cream hover:underline underline-offset-4 transition-colors"
             >
-              Compatibles con Canva Gratis
+              Licencia de uso y términos
+            </a>
+          </li>
+          <li>
+            <a
+              id="footer-link-privacy"
+              href={withBase('/privacidad')}
+              class="hover:text-cream hover:underline underline-offset-4 transition-colors"
+            >
+              Política de privacidad
             </a>
           </li>
         </ul>
 
         <!-- Trust Note -->
         <div class="mt-5 rounded-xl bg-wine-dark/65 p-3.5 border border-cream/15 text-xs text-cream/85 leading-relaxed">
-          ¿Dudas con tu edición? Todos los pedidos incluyen una guía paso a paso en español pensada para personas que no diseñan.
+          Pagos locales en ARS (Mercado Pago y Transferencia con 10% OFF) e internacionales en USD con entrega inmediata por correo.
         </div>
       </div>
     </div>
@@ -162,10 +168,10 @@ const homeHref = withBase('/');
     <!-- Legal Disclaimer & Copyright -->
     <div class="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-cream/75">
       <p class="max-w-2xl leading-relaxed">
-        <strong class="font-semibold text-cream/90">Aviso legal:</strong> Estudio Ilustrado es un estudio independiente y no está afiliado, patrocinado ni respaldado por Canva. Todos son diseños e ilustraciones originales creados para editarse en la plataforma.
+        <strong class="font-semibold text-cream/90">Aviso legal:</strong> AriCanvas es un estudio independiente y no está afiliado, patrocinado ni respaldado por Canva. Todos son diseños e ilustraciones originales creados para editarse en la plataforma.
       </p>
       <p class="shrink-0">
-        © {currentYear} Estudio Ilustrado. Todos los derechos reservados.
+        © {currentYear} AriCanvas. Todos los derechos reservados.
       </p>
     </div>
   </div>

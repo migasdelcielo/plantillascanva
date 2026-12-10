@@ -10,10 +10,14 @@ interface Props {
 }
 
 const {
-  title = 'Estudio Ilustrado — Plantillas Ilustradas Editables en Canva',
+  title = 'AriCanvas — Plantillas Ilustradas Editables en Canva',
   description = 'Tienda editorial de plantillas con ilustraciones originales pintadas a mano, 100% editables en Canva Gratis desde tu celular o computadora. Redes sociales, invitaciones, planners y kits para emprendedores.',
   ogImage = withBase('/images/templates/botanica-redes-cover.jpg'),
 } = Astro.props;
+
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.href;
+const absoluteOgImage =
+  ogImage.startsWith('http') || !Astro.site ? ogImage : new URL(ogImage, Astro.site).toString();
 ---
 
 <!doctype html>
@@ -22,6 +26,7 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="canonical" href={canonicalUrl} />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Primary SEO -->
@@ -31,17 +36,18 @@ const {
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_ES" />
-    <meta property="og:site_name" content="Estudio Ilustrado" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="AriCanvas" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={absoluteOgImage} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={absoluteOgImage} />
 
     <!-- Google Fonts: Cormorant Garamond (Editorial Serif) + Pinyon Script (Focal Accent) + Plus Jakarta Sans (UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,9 +56,18 @@ const {
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <slot name="head" />
   </head>
   <body class="min-h-screen bg-cream text-ink font-sans flex flex-col">
     <slot />
     <CartDrawer />
+
+    <script>
+      import { applyCurrencyToDom, getCurrency } from '../scripts/currency';
+      const initial = getCurrency();
+      document.documentElement.dataset.currency = initial;
+      applyCurrencyToDom(initial);
+    </script>
   </body>
 </html>

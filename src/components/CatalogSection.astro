@@ -1,11 +1,11 @@
 ---
-import { CATALOG_FILTERS, templates, type CatalogFilter } from '../data/templates';
+import { CATALOG_FILTERS, isBundle, templates, type CatalogFilter } from '../data/templates';
 import TemplateCard from './TemplateCard.astro';
 
 function getFilterCount(filter: CatalogFilter): number {
   if (filter === 'Todas') return templates.length;
   if (filter === 'Gratis') return templates.filter((t) => t.isFree).length;
-  if (filter === 'Packs') return templates.filter((t) => typeof t.originalPrice === 'number').length;
+  if (filter === 'Packs') return templates.filter((t) => isBundle(t)).length;
   return templates.filter((t) => t.category === filter).length;
 }
 ---
@@ -347,7 +347,7 @@ function getFilterCount(filter: CatalogFilter): number {
   resetBtn?.addEventListener('click', resetAllFilters);
   inlineResetBtn?.addEventListener('click', resetAllFilters);
 
-  window.addEventListener('estudio:select-filter', ((event: CustomEvent<{ filter: string }>) => {
+  window.addEventListener('aricanvas:select-filter', ((event: CustomEvent<{ filter: string }>) => {
     const requested = event.detail?.filter;
     if (!requested) return;
     activeFilter = requested;

@@ -1,11 +1,15 @@
 import type { CanvaVersion } from '../data/templates';
+import { getCurrency, type Currency } from './currency';
 
 export interface CartItem {
   id: string;
   slug: string;
   title: string;
-  price: number;
-  originalPrice?: number;
+  priceArs: number;
+  originalPriceArs?: number;
+  priceUsd: number;
+  originalPriceUsd?: number;
+  lemonSqueezyUrl?: string;
   slidesCount: number;
   canvaVersion: CanvaVersion;
   coverImage: string;
@@ -14,10 +18,17 @@ export interface CartItem {
 export interface CartUpdatedDetail {
   items: CartItem[];
   count: number;
+  currency: Currency;
+  /** Subtotal en la moneda activa. */
   total: number;
+  /** Ahorro frente a precios originales en la moneda activa. */
+  savings: number;
 }
 
-const CART_STORAGE_KEY = 'estudio_ilustrado_cart_v1';
+/** Descuento aplicado al pagar por transferencia bancaria (solo ARS). */
+export const BANK_TRANSFER_DISCOUNT = 0.1;
+
+const CART_STORAGE_KEY = 'aricanvas_cart_v2';
 
 function isValidCartItem(candidate: unknown): candidate is CartItem {
   if (!candidate || typeof candidate !== 'object') return false;
@@ -26,7 +37,8 @@ function isValidCartItem(candidate: unknown): candidate is CartItem {
     typeof obj.id === 'string' &&
     typeof obj.slug === 'string' &&
     typeof obj.title === 'string' &&
-    typeof obj.price === 'number' &&
+    typeof obj.priceArs === 'number' &&
+    typeof obj.priceUsd === 'number' &&
     typeof obj.slidesCount === 'number' &&
     (obj.canvaVersion === 'Gratis' || obj.canvaVersion === 'Pro') &&
     typeof obj.coverImage === 'string'
@@ -46,13 +58,32 @@ export function getCart(): CartItem[] {
   }
 }
 
-export function getCartSummary(items: CartItem[] = getCart()): CartUpdatedDetail {
-  const total = items.reduce((acc, item) => acc + item.price, 0);
-  return {
-    items,
-    count: items.length,
-    total,
-  };
+export function itemPrice(item: CartItem, currency: Currency): number {
+  return currency === 'ARS' ? item.priceArs : item.priceUsd;
+}
+
+export function itemOriginalPrice(item: CartItem, currency: Currency): number | undefined {
+  return currency === 'ARS' ? item.originalPriceArs : item.originalPriceUsd;
+}
+
+export function getCartSummary(
+  items: CartItem[] = getCart(),
+  currency: Currency = getCurrency()
+): CartUpdatedDetail {
+  let total = 0;
+  let savings = 0;
+  for (const item of items) {
+    const price = itemPrice(item, currency);
+    const original = itemOriginalPrice(item, currency);
+    total += price;
+    if (typeof original === 'number' && original > price) savings += original - price;
+  }
+  return { items, count: items.length, currency, total, savings };
+}
+
+/** Total con 10% OFF por transferencia, redondeado a pesos enteros. */
+export function getBankTransferTotal(totalArs: number): number {
+  return Math.round(totalArs * (1 - BANK_TRANSFER_DISCOUNT));
 }
 
 function saveCart(items: CartItem[]): void {
@@ -106,11 +137,12 @@ export function clearCart(): void {
   saveCart([]);
 }
 
-// Keep multiple browser tabs synchronized
+// Keep multiple browser tabs synchronized and recompute totals when currency changes
 if (typeof window !== 'undefined') {
   window.addEventListener('storage', (event) => {
     if (event.key === CART_STORAGE_KEY) {
       emitCartUpdated();
     }
   });
+  window.addEventListener('currency:updated', () => emitCartUpdated());
 }

@@ -1,13 +1,25 @@
 ---
+import {
+  PUBLIC_BANK_ALIAS,
+  PUBLIC_BANK_HOLDER,
+  PUBLIC_WHATSAPP_NUMBER,
+} from 'astro:env/client';
 import { withBase } from '../utils/paths';
 
 const catalogUrl = `${withBase('/')}#catalogo`;
 const baseRoot = withBase('/').replace(/\/$/, '');
+
+const bankAlias = PUBLIC_BANK_ALIAS ?? 'aricanvas.estudio.mp';
+const bankHolder = PUBLIC_BANK_HOLDER ?? 'AriCanvas Estudio Digital';
+const whatsappNumber = (PUBLIC_WHATSAPP_NUMBER ?? '5491100000000').replace(/\D/g, '');
 ---
 
 <div
   id="cart-drawer-wrapper"
   data-base-root={baseRoot}
+  data-bank-alias={bankAlias}
+  data-bank-holder={bankHolder}
+  data-whatsapp-number={whatsappNumber}
   role="dialog"
   aria-modal="true"
   aria-labelledby="cart-drawer-title"
@@ -20,7 +32,7 @@ const baseRoot = withBase('/').replace(/\/$/, '');
 
   <div class="relative z-10 flex h-full w-full max-w-md flex-col bg-cream border-l border-border shadow-2xl">
     <!-- Drawer Header -->
-    <div class="flex items-center justify-between border-b border-border bg-surface px-6 py-5">
+    <div class="flex items-center justify-between border-b border-border bg-surface px-6 py-4">
       <div>
         <h2 id="cart-drawer-title" class="font-serif text-2xl font-semibold tracking-[-0.01em] text-ink">
           Tu selección
@@ -60,36 +72,128 @@ const baseRoot = withBase('/').replace(/\/$/, '');
       </a>
     </div>
 
-    <!-- Populated Cart List -->
+    <!-- Populated Cart List & Hybrid Checkout -->
     <div id="cart-items-view" class="hidden flex-1 flex-col justify-between overflow-hidden">
       <ul id="cart-items-list" class="flex-1 overflow-y-auto divide-y divide-border px-6 py-2"></ul>
 
-      <div class="border-t border-border bg-surface p-6">
+      <div class="border-t border-border bg-surface p-5 sm:p-6 overflow-y-auto max-h-[62vh]">
         <div class="flex items-baseline justify-between">
           <span class="text-sm font-medium text-muted">Subtotal digital</span>
-          <span id="cart-subtotal" class="font-serif text-2xl font-semibold text-ink">$0 USD</span>
+          <span id="cart-subtotal" class="font-serif text-2xl font-semibold text-ink">US$ 0</span>
         </div>
-        <p class="mt-1.5 text-xs text-muted leading-relaxed">
-          Incluye PDF con link directo a Canva, guía para no diseñadores y acceso permanente sin vencimiento.
-        </p>
+        <p id="cart-savings-row" class="hidden mt-0.5 text-xs font-semibold text-wine text-right"></p>
 
-        <button
-          id="cart-checkout-btn"
-          type="button"
-          class="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-wine px-5 py-3.5 text-sm font-semibold text-cream shadow-xs hover:bg-wine-dark transition-colors cursor-pointer"
-        >
-          <span>Continuar al pago seguro</span>
-          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </button>
+        <!-- Email de entrega -->
+        <div class="mt-3.5">
+          <label for="cart-buyer-email" class="block text-[11px] font-semibold uppercase tracking-wider text-muted">
+            ¿A qué correo te enviamos los links de Canva?
+          </label>
+          <input
+            id="cart-buyer-email"
+            type="email"
+            placeholder="tucorreo@ejemplo.com"
+            autocomplete="email"
+            class="mt-1.5 w-full rounded-xl border border-border bg-cream px-3.5 py-2.5 text-xs sm:text-sm text-ink placeholder:text-subtle focus:border-wine focus:outline-none"
+          />
+          <p id="cart-email-error" class="hidden mt-1 text-[11px] font-semibold text-wine" role="alert">
+            Ingresá un correo válido para recibir tus plantillas.
+          </p>
+        </div>
+
+        <!-- Flujo ARS (Argentina) -->
+        <div id="cart-ars-actions" class="mt-4 space-y-2.5">
+          <button
+            id="cart-mp-btn"
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-wine px-4 py-3 text-xs sm:text-sm font-semibold text-cream shadow-xs hover:bg-wine-dark disabled:opacity-65 transition-colors cursor-pointer"
+          >
+            <span id="cart-mp-label">Pagar con Mercado Pago</span>
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <p class="text-[11px] text-center text-muted">
+            Tarjetas de crédito, débito o dinero en cuenta · Entrega automática
+          </p>
+
+          <button
+            id="cart-transfer-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="cart-transfer-panel"
+            class="w-full inline-flex items-center justify-between rounded-xl border border-border bg-cream px-4 py-2.5 text-xs font-semibold text-ink hover:border-wine/50 transition-colors cursor-pointer"
+          >
+            <span>Transferencia Bancaria</span>
+            <span class="rounded-full bg-wine-soft px-2 py-0.5 text-[10px] font-bold text-wine">
+              10% OFF automático
+            </span>
+          </button>
+
+          <!-- Panel Transferencia 10% OFF -->
+          <div
+            id="cart-transfer-panel"
+            class="hidden rounded-2xl border border-border bg-cream p-3.5 text-xs space-y-2.5"
+          >
+            <div class="flex items-baseline justify-between border-b border-border/80 pb-2">
+              <span class="text-muted">Total con 10% OFF:</span>
+              <span id="cart-transfer-total" class="font-serif text-lg font-bold text-wine">$0 ARS</span>
+            </div>
+
+            <div class="space-y-1">
+              <p class="text-[11px] text-muted">
+                Titular: <strong class="text-ink">{bankHolder}</strong>
+              </p>
+              <div class="flex items-center justify-between gap-2 rounded-lg border border-border bg-surface px-2.5 py-1.5">
+                <code id="cart-alias-text" class="font-mono text-[11px] font-semibold text-ink truncate">
+                  {bankAlias}
+                </code>
+                <button
+                  id="cart-copy-alias-btn"
+                  type="button"
+                  class="shrink-0 rounded-md bg-wine-soft px-2 py-1 text-[10px] font-semibold text-wine hover:bg-wine hover:text-cream transition-colors cursor-pointer"
+                >
+                  Copiar Alias
+                </button>
+              </div>
+            </div>
+
+            <a
+              id="cart-whatsapp-link"
+              href={`https://wa.me/${whatsappNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-xs font-semibold text-cream hover:bg-wine transition-colors"
+            >
+              <span>Enviar comprobante por WhatsApp</span>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Flujo USD (Internacional) -->
+        <div id="cart-usd-actions" class="hidden mt-4 space-y-2.5">
+          <button
+            id="cart-usd-btn"
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-wine px-4 py-3 text-xs sm:text-sm font-semibold text-cream shadow-xs hover:bg-wine-dark transition-colors cursor-pointer"
+          >
+            <span>Pagar en USD (Tarjeta / PayPal)</span>
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <p class="text-[11px] text-center text-muted">
+            Checkout seguro vía Lemon Squeezy · Entrega digital instantánea por correo
+          </p>
+        </div>
 
         <p
           id="cart-checkout-feedback"
-          class="hidden mt-3 rounded-xl border border-border bg-cream px-3.5 py-2.5 text-center text-xs font-medium text-ink"
-        >
-          Tu pedido está listo en el carrito. En la siguiente fase conectaremos este botón directo con la pasarela de checkout.
-        </p>
+          class="hidden mt-3 rounded-xl border border-border bg-cream px-3.5 py-2.5 text-xs font-medium text-ink leading-relaxed"
+          role="status"
+        ></p>
       </div>
     </div>
   </div>
@@ -97,10 +201,13 @@ const baseRoot = withBase('/').replace(/\/$/, '');
 
 <script>
   import {
+    getBankTransferTotal,
     getCartSummary,
+    itemPrice,
     removeFromCart,
     type CartUpdatedDetail,
   } from '../scripts/cart';
+  import { formatPrice } from '../scripts/currency';
 
   const wrapper = document.getElementById('cart-drawer-wrapper');
   const backdrop = document.getElementById('cart-drawer-backdrop');
@@ -109,11 +216,27 @@ const baseRoot = withBase('/').replace(/\/$/, '');
   const itemsView = document.getElementById('cart-items-view');
   const itemsList = document.getElementById('cart-items-list');
   const subtotalEl = document.getElementById('cart-subtotal');
+  const savingsEl = document.getElementById('cart-savings-row');
   const exploreLink = document.getElementById('cart-explore-link');
-  const checkoutBtn = document.getElementById('cart-checkout-btn');
+  const buyerEmailInput = document.getElementById('cart-buyer-email') as HTMLInputElement | null;
+  const emailErrorEl = document.getElementById('cart-email-error');
+  const arsActions = document.getElementById('cart-ars-actions');
+  const usdActions = document.getElementById('cart-usd-actions');
+  const mpBtn = document.getElementById('cart-mp-btn') as HTMLButtonElement | null;
+  const mpLabel = document.getElementById('cart-mp-label');
+  const transferToggle = document.getElementById('cart-transfer-toggle');
+  const transferPanel = document.getElementById('cart-transfer-panel');
+  const transferTotalEl = document.getElementById('cart-transfer-total');
+  const copyAliasBtn = document.getElementById('cart-copy-alias-btn');
+  const whatsappLink = document.getElementById('cart-whatsapp-link') as HTMLAnchorElement | null;
+  const usdBtn = document.getElementById('cart-usd-btn');
   const checkoutFeedback = document.getElementById('cart-checkout-feedback');
 
   const baseRoot = wrapper?.dataset.baseRoot ?? '';
+  const bankAlias = wrapper?.dataset.bankAlias ?? 'aricanvas.estudio.mp';
+  const whatsappNumber = wrapper?.dataset.whatsappNumber ?? '5491100000000';
+
+  let latestSummary: CartUpdatedDetail = getCartSummary();
 
   function openDrawer() {
     if (!wrapper) return;
@@ -137,19 +260,40 @@ const baseRoot = withBase('/').replace(/\/$/, '');
       .replace(/"/g, '&quot;');
   }
 
+  function updateWhatsAppHref(summary: CartUpdatedDetail) {
+    if (!whatsappLink) return;
+    const discounted = getBankTransferTotal(summary.total);
+    const email = buyerEmailInput?.value.trim() || '(completá tu email aquí)';
+    const titles = summary.items.map((i) => `• ${i.title}`).join('\n');
+    const message = [
+      '¡Hola AriCanvas! Quiero abonar por transferencia (10% OFF):',
+      titles,
+      `Total con descuento: ${formatPrice(discounted, 'ARS')}`,
+      `Email para recibir los links de Canva: ${email}`,
+    ].join('\n');
+    whatsappLink.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  }
+
   function renderCartState(detail: CartUpdatedDetail) {
+    latestSummary = detail;
     const isEmpty = detail.count === 0;
     emptyView?.classList.toggle('hidden', !isEmpty);
     emptyView?.classList.toggle('flex', isEmpty);
     itemsView?.classList.toggle('hidden', isEmpty);
     itemsView?.classList.toggle('flex', !isEmpty);
     checkoutFeedback?.classList.add('hidden');
+    emailErrorEl?.classList.add('hidden');
+
+    const isArs = detail.currency === 'ARS';
+    arsActions?.classList.toggle('hidden', !isArs);
+    usdActions?.classList.toggle('hidden', isArs);
 
     if (!isEmpty && itemsList && subtotalEl) {
       itemsList.innerHTML = detail.items
         .map((item) => {
           const itemHref = `${baseRoot}/plantillas/${encodeURIComponent(item.slug)}`;
           const safeTitle = escapeHtml(item.title);
+          const priceLabel = formatPrice(itemPrice(item, detail.currency), detail.currency);
           return `
             <li class="flex items-center gap-3.5 py-4">
               <a href="${itemHref}" class="shrink-0 overflow-hidden rounded-xl border border-border bg-surface">
@@ -159,41 +303,46 @@ const baseRoot = withBase('/').replace(/\/$/, '');
                 <a href="${itemHref}" class="block truncate font-serif text-base font-semibold text-ink hover:text-wine transition-colors">
                   ${safeTitle}
                 </a>
-                <p class="text-xs text-muted">${item.slidesCount} diseños · Canva ${escapeHtml(item.canvaVersion)}</p>
-                <div class="mt-1 flex items-baseline gap-1.5">
-                  <span class="text-xs font-semibold text-ink">$${item.price} USD</span>
-                  ${
-                    typeof item.originalPrice === 'number'
-                      ? `<span class="text-[11px] text-subtle line-through">$${item.originalPrice}</span>`
-                      : ''
-                  }
+                <p class="mt-0.5 text-xs text-muted">${item.slidesCount} diseños · Canva ${escapeHtml(item.canvaVersion)}</p>
+                <div class="mt-1 flex items-center justify-between">
+                  <span class="text-sm font-semibold text-ink">${priceLabel}</span>
+                  <button
+                    type="button"
+                    data-remove-id="${escapeHtml(item.id)}"
+                    class="text-xs font-medium text-subtle hover:text-wine underline underline-offset-2 transition-colors cursor-pointer"
+                  >
+                    Quitar
+                  </button>
                 </div>
               </div>
-              <button
-                type="button"
-                data-remove-cart="${escapeHtml(item.id)}"
-                aria-label="Quitar ${safeTitle} del carrito"
-                class="rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-muted hover:border-border hover:bg-surface hover:text-wine transition-colors cursor-pointer"
-              >
-                Quitar
-              </button>
             </li>
           `;
         })
         .join('');
 
-      subtotalEl.textContent = `$${detail.total} USD`;
+      subtotalEl.textContent = formatPrice(detail.total, detail.currency);
+      if (savingsEl) {
+        if (detail.savings > 0) {
+          savingsEl.textContent = `Ahorrás ${formatPrice(detail.savings, detail.currency)} en packs`;
+          savingsEl.classList.remove('hidden');
+        } else {
+          savingsEl.classList.add('hidden');
+        }
+      }
+      if (transferTotalEl && isArs) {
+        transferTotalEl.textContent = formatPrice(getBankTransferTotal(detail.total), 'ARS');
+      }
+      updateWhatsAppHref(detail);
 
-      itemsList.querySelectorAll<HTMLButtonElement>('[data-remove-cart]').forEach((btn) => {
+      itemsList.querySelectorAll<HTMLButtonElement>('[data-remove-id]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const id = btn.dataset.removeCart;
+          const id = btn.dataset.removeId;
           if (id) removeFromCart(id);
         });
       });
     }
   }
 
-  // Hydrate initial state from localStorage
   renderCartState(getCartSummary());
 
   window.addEventListener('cart:updated', ((event: CustomEvent<CartUpdatedDetail>) => {
@@ -201,17 +350,98 @@ const baseRoot = withBase('/').replace(/\/$/, '');
   }) as EventListener);
 
   window.addEventListener('cart:open', openDrawer);
-
-  closeBtn?.addEventListener('click', closeDrawer);
   backdrop?.addEventListener('click', closeDrawer);
+  closeBtn?.addEventListener('click', closeDrawer);
   exploreLink?.addEventListener('click', closeDrawer);
-  checkoutBtn?.addEventListener('click', () => {
-    checkoutFeedback?.classList.remove('hidden');
-  });
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && wrapper && !wrapper.classList.contains('hidden')) {
       closeDrawer();
+    }
+  });
+
+  buyerEmailInput?.addEventListener('input', () => {
+    emailErrorEl?.classList.add('hidden');
+    updateWhatsAppHref(latestSummary);
+  });
+
+  // Mercado Pago (ARS)
+  mpBtn?.addEventListener('click', async () => {
+    const email = buyerEmailInput?.value.trim() ?? '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      emailErrorEl?.classList.remove('hidden');
+      buyerEmailInput?.focus();
+      return;
+    }
+    emailErrorEl?.classList.add('hidden');
+    checkoutFeedback?.classList.add('hidden');
+    mpBtn.disabled = true;
+    if (mpLabel) mpLabel.textContent = 'Generando link de pago...';
+
+    try {
+      const res = await fetch('/api/checkout/mercadopago', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          ids: latestSummary.items.map((item) => item.id),
+          email,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        redirectUrl?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.redirectUrl) {
+        throw new Error(data.error ?? 'No pudimos iniciar Mercado Pago.');
+      }
+      window.location.href = data.redirectUrl;
+    } catch (error) {
+      if (checkoutFeedback) {
+        checkoutFeedback.textContent =
+          error instanceof Error ? error.message : 'Error al conectar con Mercado Pago.';
+        checkoutFeedback.classList.remove('hidden');
+      }
+    } finally {
+      mpBtn.disabled = false;
+      if (mpLabel) mpLabel.textContent = 'Pagar con Mercado Pago';
+    }
+  });
+
+  // Transferencia 10% OFF toggle & copiar alias
+  transferToggle?.addEventListener('click', () => {
+    const isHidden = transferPanel?.classList.contains('hidden') ?? true;
+    transferPanel?.classList.toggle('hidden', !isHidden);
+    transferToggle.setAttribute('aria-expanded', String(isHidden));
+  });
+
+  copyAliasBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(bankAlias);
+      copyAliasBtn.textContent = '¡Copiado!';
+      setTimeout(() => {
+        copyAliasBtn.textContent = 'Copiar Alias';
+      }, 2000);
+    } catch {
+      copyAliasBtn.textContent = bankAlias;
+    }
+  });
+
+  // Pago internacional USD (Lemon Squeezy)
+  usdBtn?.addEventListener('click', () => {
+    const items = latestSummary.items;
+    if (items.length === 1) {
+      const targetUrl = items[0].lemonSqueezyUrl;
+      if (targetUrl && !targetUrl.includes('REEMPLAZAR')) {
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+    }
+    if (checkoutFeedback) {
+      checkoutFeedback.textContent =
+        items.length === 1
+          ? `Modo Demo USD: aquí se abrirá el checkout seguro de Lemon Squeezy para «${items[0].title}» (${formatPrice(latestSummary.total, 'USD')}) con entrega digital inmediata por correo.`
+          : `Modo Demo USD: en producción podés crear un bundle en Lemon Squeezy para ${items.length} productos (${formatPrice(latestSummary.total, 'USD')}) o cobrarlos en 1 clic por separado.`;
+      checkoutFeedback.classList.remove('hidden');
     }
   });
 </script>

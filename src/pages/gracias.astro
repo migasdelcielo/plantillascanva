@@ -1,0 +1,104 @@
+---
+import { PUBLIC_WHATSAPP_NUMBER } from 'astro:env/client';
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { withBase } from '../utils/paths';
+
+const whatsappNumber = (PUBLIC_WHATSAPP_NUMBER ?? '5491100000000').replace(/\D/g, '');
+const supportHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  '¡Hola AriCanvas! Acabo de realizar una compra y necesito ayuda para abrir mi plantilla en Canva.'
+)}`;
+const homeHref = withBase('/');
+---
+
+<Layout
+  title="¡Gracias por tu compra! — AriCanvas"
+  description="Tu pedido digital en AriCanvas fue confirmado. Revisá tu bandeja de entrada para acceder a tus plantillas editables en Canva."
+>
+  <Navbar />
+
+  <main class="flex-1 py-14 sm:py-22">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-border bg-surface p-7 sm:p-12 shadow-(--shadow-editorial) text-center">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-wine text-cream shadow-xs">
+          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12.5L9.5 17L19 7.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <p class="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-wine">
+          Pedido confirmado
+        </p>
+        <h1 class="mt-2 font-serif text-3xl sm:text-5xl font-semibold tracking-[-0.02em] text-ink">
+          ¡Gracias por elegir{' '}
+          <span class="font-script text-[1.14em] font-normal text-wine">AriCanvas</span>!
+        </h1>
+
+        <p id="gracias-demo-badge" class="hidden mt-4 inline-flex items-center gap-2 rounded-full border border-wine/30 bg-wine-soft px-4 py-1.5 text-xs font-semibold text-wine">
+          Modo Demo: simulación de checkout completada sin cargo real.
+        </p>
+
+        <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed max-w-xl mx-auto">
+          En los próximos minutos vas a recibir un correo con el enlace privado de cada plantilla. Si no lo ves en la bandeja principal, revisá <strong class="text-ink">Promociones</strong> o <strong class="text-ink">Spam</strong>.
+        </p>
+
+        <!-- Pasos rápidos para abrir en Canva -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+          <div class="rounded-2xl border border-border bg-cream/65 p-4">
+            <span class="font-serif text-xl font-bold text-wine">01.</span>
+            <h2 class="mt-1 text-sm font-semibold text-ink">Abrí el correo</h2>
+            <p class="mt-1 text-xs text-muted leading-relaxed">
+              Hacé clic en el botón «Abrir plantilla en Canva» desde tu celular o computadora.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-border bg-cream/65 p-4">
+            <span class="font-serif text-xl font-bold text-wine">02.</span>
+            <h2 class="mt-1 text-sm font-semibold text-ink">Usar plantilla</h2>
+            <p class="mt-1 text-xs text-muted leading-relaxed">
+              Canva va a crear una copia privada en tu propia cuenta gratuita (no caduca nunca).
+            </p>
+          </div>
+          <div class="rounded-2xl border border-border bg-cream/65 p-4">
+            <span class="font-serif text-xl font-bold text-wine">03.</span>
+            <h2 class="mt-1 text-sm font-semibold text-ink">Editá a tu ritmo</h2>
+            <p class="mt-1 text-xs text-muted leading-relaxed">
+              Cambiá textos, colores y fotos con un clic y exportá en PNG, JPG o PDF de imprenta.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            id="gracias-whatsapp-btn"
+            href={supportHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-wine px-6 py-3.5 text-sm font-semibold text-cream hover:bg-wine-dark transition-colors"
+          >
+            Soporte por WhatsApp
+          </a>
+          <a
+            href={homeHref}
+            class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-border bg-cream px-6 py-3.5 text-sm font-semibold text-ink hover:border-wine/40 hover:text-wine transition-colors"
+          >
+            Volver al catálogo
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  import { clearCart } from '../scripts/cart';
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('demo') === 'mp') {
+    document.getElementById('gracias-demo-badge')?.classList.remove('hidden');
+  }
+  // Vaciar carrito al aterrizar en confirmación exitosa
+  clearCart();
+</script>

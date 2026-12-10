@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { withBase } from '../utils/paths';
+---
+
+<Layout
+  title="Licencia de Uso y Términos — AriCanvas"
+  description="Condiciones de licencia comercial/personal, usos permitidos y política de productos digitales de AriCanvas."
+>
+  <Navbar />
+
+  <main class="flex-1 py-12 sm:py-18">
+    <article class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-border bg-surface p-7 sm:p-12 shadow-(--shadow-editorial)">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-wine">
+          Información Legal
+        </p>
+        <h1 class="mt-2 font-serif text-3xl sm:text-5xl font-semibold tracking-[-0.02em] text-ink">
+          Licencia de uso y términos
+        </h1>
+        <p class="mt-3 text-sm text-muted">
+          Última actualización: Diciembre 2026 · Titular: AriCanvas
+        </p>
+
+        <div class="mt-8 space-y-8 text-sm sm:text-base text-muted leading-relaxed">
+          <section class="rounded-2xl border border-border bg-cream/65 p-5">
+            <h2 class="font-serif text-2xl font-semibold text-ink">1. Lo que SÍ podés hacer</h2>
+            <ul class="mt-3 space-y-2 text-sm text-ink">
+              <li>• Editar todas las plantillas en tu cuenta gratuita o Pro de Canva sin límite de tiempo.</li>
+              <li>• Publicar las imágenes o videos finales en tus propias redes sociales, sitio web, newsletters o WhatsApp.</li>
+              <li>• Imprimir invitaciones, agendas, tarjetas o packaging para tus eventos personales o tu emprendimiento propio.</li>
+              <li>• Usar los diseños finales en proyectos propios de tu marca personal o comercial.</li>
+            </ul>
+          </section>
+
+          <section class="rounded-2xl border border-wine/25 bg-wine-soft/45 p-5">
+            <h2 class="font-serif text-2xl font-semibold text-wine">2. Lo que NO está permitido</h2>
+            <ul class="mt-3 space-y-2 text-sm text-ink">
+              <li>• Compartir, reenviar, publicar o regalar el enlace editable de Canva a terceros.</li>
+              <li>• Revender, sublicenciar o redistribuir las plantillas o sus ilustraciones originales como producto digital editable (en Etsy, Creative Market, Gumroad, Tiendanube, etc.), incluso si les cambiaste los colores o tipografías.</li>
+              <li>• Reclamar la autoría de las ilustraciones incluidas o registrarlas como marca propia.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="font-serif text-2xl font-semibold text-ink">3. Política de entrega digital y no reembolso</h2>
+            <p class="mt-2">
+              Todas las plantillas de <strong class="text-ink">AriCanvas</strong> son productos digitales de acceso inmediato. Debido a la naturaleza irreversible de la entrega digital, <strong class="text-ink">no realizamos cambios, cancelaciones ni reembolsos</strong> una vez enviado o abierto el enlace de descarga.
+            </p>
+            <p class="mt-2">
+              Si antes de comprar tenés dudas sobre compatibilidad con tu celular o cuenta gratuita de Canva, te invitamos a probar sin costo nuestra plantilla{' '}
+              <a href={withBase('/plantillas/calma-diaria-planner-gratuito')} class="font-semibold text-wine underline underline-offset-4">
+                Calma Diaria (Gratis)
+              </a>.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="font-serif text-2xl font-semibold text-ink">4. Aclaración sobre Canva</h2>
+            <p class="mt-2">
+              AriCanvas es un estudio creativo independiente y no está afiliado, patrocinado ni respaldado por Canva Pty Ltd.
+            </p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>

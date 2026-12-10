@@ -1,0 +1,65 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Política de Privacidad — AriCanvas"
+  description="Cómo cuidamos tu correo electrónico y datos de compra en AriCanvas."
+>
+  <Navbar />
+
+  <main class="flex-1 py-12 sm:py-18">
+    <article class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-border bg-surface p-7 sm:p-12 shadow-(--shadow-editorial)">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-wine">
+          Transparencia
+        </p>
+        <h1 class="mt-2 font-serif text-3xl sm:text-5xl font-semibold tracking-[-0.02em] text-ink">
+          Política de privacidad
+        </h1>
+        <p class="mt-3 text-sm text-muted">
+          Última actualización: Diciembre 2026 · AriCanvas
+        </p>
+
+        <div class="mt-8 space-y-6 text-sm sm:text-base text-muted leading-relaxed">
+          <section>
+            <h2 class="font-serif text-2xl font-semibold text-ink">1. Qué datos recopilamos y para qué</h2>
+            <p class="mt-2">
+              Únicamente solicitamos tu <strong class="text-ink">correo electrónico</strong> cuando descargás nuestra muestra gratuita o realizás una compra. Lo usamos exclusivamente para:
+            </p>
+            <ul class="mt-2.5 space-y-1.5 text-sm text-ink">
+              <li>• Enviarte de forma inmediata los enlaces editables de Canva y guías de uso.</li>
+              <li>• Responder consultas de soporte técnico sobre tus plantillas.</li>
+              <li>• Compartir novedades o lanzamientos del estudio (solo si te suscribiste a la muestra gratuita, con baja en 1 clic).</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="font-serif text-2xl font-semibold text-ink">2. Pagos y seguridad</h2>
+            <p class="mt-2">
+              AriCanvas nunca almacena números de tarjeta de crédito ni credenciales bancarias. Todos los pagos se procesan de forma encriptada directamente en las plataformas de <strong class="text-ink">Mercado Pago</strong> (para cobros en ARS) o <strong class="text-ink">Lemon Squeezy</strong> (para cobros internacionales en USD).
+            </p>
+          </section>
+
+          <section>
+            <h2 class="font-serif text-2xl font-semibold text-ink">3. Almacenamiento local en tu navegador</h2>
+            <p class="mt-2">
+              Utilizamos almacenamiento local del navegador (<code class="rounded bg-cream px-1.5 py-0.5 text-xs text-ink">localStorage</code>) únicamente para recordar los productos de tu carrito y tu preferencia de moneda (ARS o USD) sin rastreadores publicitarios invasivos.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="font-serif text-2xl font-semibold text-ink">4. Tus derechos</h2>
+            <p class="mt-2">
+              Podés solicitar la eliminación o actualización de tu correo en cualquier momento haciendo clic en el enlace de baja al pie de nuestros emails o escribiéndonos a nuestro canal de soporte.
+            </p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>

@@ -1,57 +1,44 @@
-# Estudio Ilustrado — Tienda de Plantillas Editables en Canva
+# AriCanvas — Tienda de Plantillas Ilustradas Editables en Canva
 
-Tienda editorial (Fase 2) de plantillas ilustradas editables en **Canva**, construida con **Astro**, **TypeScript (strict)** y **Tailwind CSS v4** (`@tailwindcss/vite`).
+E-commerce editorial de productos digitales construido con **Astro**, **Tailwind CSS v4**, **TypeScript strict** y preparado para desplegar en **Cloudflare Pages / Workers**.
 
-## Sistema de Diseño («Lemon Cream & Red Wine»)
+## Características principales (Fase 3)
 
-- **Paleta:** Lemon Cream (`#FFF7E1`), Superficie Marfil (`#FFFDF7`), Bordes cálidos (`#EADEC4`), Red Wine (`#790C12` / hover `#58080D`) y Texto Vino-Espresso (`#2B1416` / `#6E5254`).
-- **Tipografía:** *Cormorant Garamond* (títulos editoriales), *Pinyon Script* (acento puntual en Hero y Lead Magnet) y *Plus Jakarta Sans* (UI, precios y lectura).
-- **Carrito Global:** Store desacoplado en `src/scripts/cart.ts` persistido en `localStorage` y sincronizado mediante eventos (`cart:updated`, `cart:open`) con `src/components/CartDrawer.astro`.
+- **Identidad AriCanvas ("Lemon Cream & Red Wine"):** Paleta `#FFF7E1` / `#790C12` con `Cormorant Garamond`, `Pinyon Script` y `Plus Jakarta Sans`.
+- **Sistema de Moneda Híbrido (ARS / USD):** Detección automática por zona horaria/idioma (`src/scripts/currency.ts`), selector **ARS | USD** en el Navbar y precios duales explícitos en `src/data/templates.ts`.
+- **Checkout Híbrido y Bóveda Privada:**
+  - **ARS (Argentina):** Mercado Pago (`POST /api/checkout/mercadopago` recalculando precios en servidor + `POST /api/webhooks/mercadopago`) y Transferencia Bancaria con **10% OFF** automático, copia de Alias en 1 clic y botón prellenado de WhatsApp.
+  - **USD (Internacional):** Checkout por producto conectado a **Lemon Squeezy**.
+  - **Seguridad:** Los enlaces reales de Canva viven únicamente en el servidor (`src/server/delivery-vault.ts`), nunca en el bundle del navegador. Si faltan las variables secretas, la tienda opera en **Modo Demo/Sandbox** sin errores 500.
+- **Lead Magnet conectado:** `POST /api/leads/subscribe` registra el email en **Brevo** y envía la muestra gratuita (`Calma Diaria`).
+- **SEO & Legal:** Datos estructurados JSON-LD (`Organization`, `WebSite`, `Product`, `AggregateRating`, `FAQPage`), `sitemap-index.xml`, `robots.txt`, `/licencia-y-terminos` y `/privacidad`.
 
-## Estructura del Proyecto
+## Desarrollo local
 
-```text
-/
-├── .github/workflows/deploy.yml  # Despliegue automático en GitHub Pages
-├── public/
-│   ├── favicon.svg
-│   └── images/templates/         # 24 láminas .jpg 4:3 (8 portadas, 8 hover interiores y 8 detalles)
-├── src/
-│   ├── components/
-│   │   ├── CartDrawer.astro      # Carrito lateral global montado en Layout.astro
-│   │   ├── CatalogSection.astro  # Filtros, buscador instantáneo, orden y grilla desacoplada
-│   │   ├── Footer.astro          # Footer en Red Wine con links rápidos y aviso legal Canva
-│   │   ├── Hero.astro            # Propuesta de valor + CTAs + collage enlazado a productos
-│   │   ├── HowItWorks.astro      # Flujo de compra y edición en 3 pasos
-│   │   ├── LeadMagnetBanner.astro# Bloque protagonista en Red Wine con muestra gratuita
-│   │   ├── Navbar.astro          # Barra sticky con navegación multi-página y contador global
-│   │   ├── TemplateCard.astro    # Tarjeta 4:3 enlazada a /plantillas/[slug] + botón rápido de carrito
-│   │   └── TrustBar.astro        # 4 garantías para compradores no diseñadores
-│   ├── data/
-│   │   └── templates.ts          # Catálogo enriquecido (galerías, entregables, reseñas, FAQs)
-│   ├── layouts/
-│   │   └── Layout.astro          # Metadatos SEO dinámicos, fuentes y CartDrawer global
-│   ├── pages/
-│   │   ├── index.astro           # Home + Catálogo interactivo
-│   │   └── plantillas/
-│   │       └── [slug].astro      # Página individual de producto (galería, reseñas, FAQ y sticky buy box)
-│   ├── scripts/
-│   │   └── cart.ts               # Store de carrito en localStorage + eventos personalizados
-│   ├── styles/
-│   │   └── global.css            # Tokens @theme "Lemon Cream & Red Wine"
-│   └── utils/
-│       └── paths.ts              # Helper withBase para compatibilidad con subrutas en GitHub Pages
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+```bash
+npm install
+cp .env.example .env
+npm run dev
 ```
 
-## Comandos
+Validación de tipos y build de producción:
 
-| Comando | Acción |
-| :--- | :--- |
-| `npm install` | Instala las dependencias del proyecto |
-| `npm run dev` | Inicia el servidor de desarrollo local en `http://localhost:4321` |
-| `npm run check` | Ejecuta validación estricta de tipos TypeScript y plantillas Astro |
-| `npm run build` | Genera la compilación estática de producción (Home + 8 páginas de producto) |
-| `npm run preview` | Previsualiza localmente el sitio compilado |
+```bash
+npm run check
+npm run build
+```
+
+## Despliegue en Cloudflare Pages / Workers
+
+1. En tu panel de **Cloudflare**, creá un proyecto conectado a este repositorio de GitHub.
+2. Configurá los parámetros de compilación:
+   - **Framework preset:** `Astro`
+   - **Build command:** `npm run build`
+   - **Build output directory:** `dist`
+   - **Node.js version:** `22` (variable `NODE_VERSION=22` si tu proyecto no usa la versión por defecto).
+3. En **Settings → Environment variables**, cargá:
+   - **Públicas (Text):** `PUBLIC_WHATSAPP_NUMBER`, `PUBLIC_BANK_ALIAS`, `PUBLIC_BANK_HOLDER`.
+   - **Secretas (Encrypt):** `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET`, `BREVO_API_KEY`, `BREVO_LIST_ID` (o `RESEND_API_KEY`), `MAIL_FROM_EMAIL`, `DELIVERY_VAULT_JSON`, `FREE_SAMPLE_URL`.
+4. En **Mercado Pago Developers → Tus integraciones → Webhooks**, configurá la URL de notificación apuntando a:
+   `https://tudominio.com/api/webhooks/mercadopago` (evento `payment`).
+5. Actualizá `site` en `astro.config.mjs`, `public/robots.txt` y las URLs `lemonSqueezyUrl` en `src/data/templates.ts` cuando conectes tu dominio y productos reales.

@@ -1,0 +1,61 @@
+---
+import { PUBLIC_WHATSAPP_NUMBER } from 'astro:env/client';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { withBase } from '../../utils/paths';
+
+const whatsappNumber = (PUBLIC_WHATSAPP_NUMBER ?? '5491100000000').replace(/\D/g, '');
+const supportHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  '¡Hola AriCanvas! Tengo un pago pendiente o transferencia en revisión y quiero consultar el estado.'
+)}`;
+---
+
+<Layout
+  title="Pago pendiente de acreditación — AriCanvas"
+  description="Tu pago o transferencia está siendo verificado. Apenas se acredite recibirás tus enlaces editables de Canva por correo."
+>
+  <Navbar />
+
+  <main class="flex-1 py-14 sm:py-22">
+    <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-border bg-surface p-7 sm:p-12 shadow-(--shadow-editorial) text-center">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-wine-soft text-wine border border-wine/20">
+          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7.5V12L15 14" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <p class="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-wine">
+          En revisión
+        </p>
+        <h1 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-ink">
+          Tu pago está pendiente de acreditación
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed">
+          Si abonaste por transferencia bancaria, Rapipago/Pago Fácil o tu banco está validando la operación, no hace falta que vuelvas a comprar. Apenas se confirme el pago, te enviamos los accesos de Canva a tu correo.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            href={supportHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-wine px-6 py-3.5 text-sm font-semibold text-cream hover:bg-wine-dark transition-colors"
+          >
+            Enviar comprobante por WhatsApp
+          </a>
+          <a
+            href={withBase('/')}
+            class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-border bg-cream px-6 py-3.5 text-sm font-semibold text-ink hover:border-wine/40 hover:text-wine transition-colors"
+          >
+            Volver a la tienda
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

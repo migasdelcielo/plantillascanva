@@ -6,6 +6,7 @@ import TemplateCard from '../../components/TemplateCard.astro';
 import {
   templates,
   getRelatedTemplates,
+  isBundle,
   type Template,
 } from '../../data/templates';
 import { withBase } from '../../utils/paths';
@@ -26,10 +27,10 @@ const { template } = Astro.props;
 const homeHref = withBase('/');
 const categoryHref = `${homeHref}?filter=${encodeURIComponent(template.category)}#catalogo`;
 
-const isPack = typeof template.originalPrice === 'number';
+const isPack = isBundle(template);
 const discountPercent =
-  isPack && template.originalPrice
-    ? Math.round(((template.originalPrice - template.price) / template.originalPrice) * 100)
+  isPack && template.originalPriceUsd
+    ? Math.round(((template.originalPriceUsd - template.priceUsd) / template.originalPriceUsd) * 100)
     : 0;
 
 const relatedTemplates = getRelatedTemplates(template, 3);
@@ -38,23 +39,89 @@ const cartItemPayload = JSON.stringify({
   id: template.id,
   slug: template.slug,
   title: template.title,
-  price: template.price,
-  originalPrice: template.originalPrice,
+  priceArs: template.priceArs,
+  originalPriceArs: template.originalPriceArs,
+  priceUsd: template.priceUsd,
+  originalPriceUsd: template.originalPriceUsd,
+  lemonSqueezyUrl: template.lemonSqueezyUrl,
   slidesCount: template.slidesCount,
   canvaVersion: template.canvaVersion,
   coverImage: template.coverImage,
 });
 
 const galleryPayload = JSON.stringify(template.gallery);
+const pageTitle = `${template.title} — Plantilla Editable en Canva | AriCanvas`;
 
-const pageTitle = `${template.title} — Plantilla Editable en Canva | Estudio Ilustrado`;
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://aricanvas.com';
+const productUrl = `${siteUrl}/plantillas/${template.slug}`;
+const absCover = template.coverImage.startsWith('http')
+  ? template.coverImage
+  : `${siteUrl}${template.coverImage}`;
+
+const productJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Product',
+      '@id': `${productUrl}#product`,
+      name: template.title,
+      description: template.shortDescription,
+      image: template.gallery.map((g) => (g.src.startsWith('http') ? g.src : `${siteUrl}${g.src}`)),
+      sku: template.id,
+      category: template.category,
+      brand: {
+        '@type': 'Brand',
+        name: 'AriCanvas',
+      },
+      offers: [
+        {
+          '@type': 'Offer',
+          url: productUrl,
+          priceCurrency: 'ARS',
+          price: template.priceArs,
+          availability: 'https://schema.org/InStock',
+        },
+        {
+          '@type': 'Offer',
+          url: productUrl,
+          priceCurrency: 'USD',
+          price: template.priceUsd,
+          availability: 'https://schema.org/InStock',
+        },
+      ],
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: template.rating,
+        reviewCount: template.reviewsCount,
+        bestRating: 5,
+        worstRating: 1,
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${productUrl}#faq`,
+      mainEntity: template.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
+};
 ---
 
 <Layout
   title={pageTitle}
   description={template.shortDescription}
-  ogImage={template.coverImage}
+  ogImage={absCover}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(productJsonLd)} />
+  </Fragment>
+
   <Navbar />
 
   <main id="product-main" class="flex-1 pt-6 pb-16 sm:pt-9 sm:pb-24">
@@ -217,11 +284,20 @@ const pageTitle = `${template.title} — Plantilla Editable en Canva | Estudio I
                   </>
                 ) : (
                   <>
-                    <span class="font-serif text-4xl font-semibold text-ink">${template.price}</span>
-                    <span class="text-sm font-semibold text-muted">USD</span>
-                    {template.originalPrice && (
-                      <span class="text-base text-subtle line-through">
-                        ${template.originalPrice} USD
+                    <span
+                      class="font-serif text-4xl font-semibold text-ink"
+                      data-price-ars={String(template.priceArs)}
+                      data-price-usd={String(template.priceUsd)}
+                    >
+                      US$ {template.priceUsd}
+                    </span>
+                    {template.originalPriceUsd && template.originalPriceArs && (
+                      <span
+                        class="text-base text-subtle line-through"
+                        data-price-ars={String(template.originalPriceArs)}
+                        data-price-usd={String(template.originalPriceUsd)}
+                      >
+                        US$ {template.originalPriceUsd}
                       </span>
                     )}
                     {discountPercent > 0 && (
@@ -233,6 +309,13 @@ const pageTitle = `${template.title} — Plantilla Editable en Canva | Estudio I
                 )
               }
             </div>
+
+            <p data-currency-only="ARS" hidden class="mt-1.5 text-xs font-medium text-wine">
+              Pagá con Mercado Pago o Transferencia Bancaria (10% OFF en el carrito).
+            </p>
+            <p data-currency-only="USD" hidden class="mt-1.5 text-xs text-muted">
+              Pago seguro internacional en USD con tarjeta o PayPal vía Lemon Squeezy.
+            </p>
 
             <!-- Quick Specs Pills -->
             <dl class="mt-5 grid grid-cols-2 gap-2.5 rounded-2xl border border-border bg-cream/75 p-3.5 text-xs">
@@ -260,7 +343,7 @@ const pageTitle = `${template.title} — Plantilla Editable en Canva | Estudio I
                       <path d="M6 7.5H18L19 20H5L6 7.5Z" stroke-linejoin="round" />
                       <path d="M9 7.5V6C9 4.34315 10.3431 3 12 3C13.6569 3 15 4.34315 15 6V7.5" stroke-linecap="round" />
                     </svg>
-                    <span id="product-add-btn-label">Agregar al carrito — ${template.price} USD</span>
+                    <span id="product-add-btn-label">Agregar al carrito — US$ {template.priceUsd}</span>
                   </button>
 
                   <!-- 3 Guarantee Items -->
@@ -651,9 +734,11 @@ const pageTitle = `${template.title} — Plantilla Editable en Canva | Estudio I
   import {
     addToCart,
     isInCart,
+    itemPrice,
     openCartDrawer,
     type CartItem,
   } from '../../scripts/cart';
+  import { formatPrice, getCurrency } from '../../scripts/currency';
   import type { TemplateGalleryItem } from '../../data/templates';
 
   declare global {
@@ -739,7 +824,7 @@ const pageTitle = `${template.title} — Plantilla Editable en Canva | Estudio I
     if (event.key === 'ArrowRight') selectGalleryIndex(activeIndex + 1);
   });
 
-  // 2. Paid Product Add-to-Cart Button Sync
+  // 2. Paid Product Add-to-Cart Button Sync (Currency-aware)
   const addBtn = document.getElementById('product-add-to-cart-btn') as HTMLButtonElement | null;
   const addBtnLabel = document.getElementById('product-add-btn-label');
 
@@ -749,15 +834,18 @@ const pageTitle = `${template.title} — Plantilla Editable en Canva | Estudio I
 
       const syncButtonLabel = () => {
         if (!addBtnLabel) return;
+        const currency = getCurrency();
         if (isInCart(item.id)) {
           addBtnLabel.textContent = 'Ya está en tu carrito · Ver selección';
         } else {
-          addBtnLabel.textContent = `Agregar al carrito — $${item.price} USD`;
+          const labelPrice = formatPrice(itemPrice(item, currency), currency);
+          addBtnLabel.textContent = `Agregar al carrito — ${labelPrice}`;
         }
       };
 
       syncButtonLabel();
       window.addEventListener('cart:updated', syncButtonLabel);
+      window.addEventListener('currency:updated', syncButtonLabel);
 
       addBtn.addEventListener('click', () => {
         if (isInCart(item.id)) {
@@ -771,29 +859,59 @@ const pageTitle = `${template.title} — Plantilla Editable en Canva | Estudio I
     }
   }
 
-  // 3. Freebie Direct Lead Capture Form
+  // 3. Freebie Direct Lead Capture Form -> POST /api/leads/subscribe
   const freebieForm = document.getElementById('freebie-product-form') as HTMLFormElement | null;
   const freebieEmail = document.getElementById('freebie-email-input') as HTMLInputElement | null;
+  const freebieSubmitBtn = document.getElementById('freebie-submit-btn') as HTMLButtonElement | null;
+  const freebieSubmitSpan = freebieSubmitBtn?.querySelector('span');
   const freebieError = document.getElementById('freebie-form-error');
   const freebieSuccess = document.getElementById('freebie-form-success');
   const freebieSuccessText = document.getElementById('freebie-success-text');
 
-  freebieForm?.addEventListener('submit', (event) => {
+  freebieForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const email = freebieEmail?.value.trim() ?? '';
     const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
     if (!valid) {
-      freebieError?.classList.remove('hidden');
+      if (freebieError) {
+        freebieError.textContent = 'Ingresá un correo electrónico válido para recibir tu plantilla gratuita.';
+        freebieError.classList.remove('hidden');
+      }
       freebieEmail?.focus();
       return;
     }
 
     freebieError?.classList.add('hidden');
-    freebieForm.classList.add('hidden');
-    if (freebieSuccessText) {
-      freebieSuccessText.textContent = `Acabamos de enviar el acceso editable en Canva Gratis a ${email}.`;
+    if (freebieSubmitBtn) freebieSubmitBtn.disabled = true;
+    if (freebieSubmitSpan) freebieSubmitSpan.textContent = 'Enviando...';
+
+    try {
+      const response = await fetch('/api/leads/subscribe', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email, source: 'pdp-freebie' }),
+      });
+      const data = (await response.json().catch(() => ({}))) as { message?: string; error?: string };
+      if (!response.ok) {
+        throw new Error(data.error ?? 'No pudimos enviar el acceso. Intentá nuevamente.');
+      }
+
+      freebieForm.classList.add('hidden');
+      if (freebieSuccessText) {
+        freebieSuccessText.textContent =
+          data.message ?? `Acabamos de enviar el acceso editable en Canva Gratis a ${email}.`;
+      }
+      freebieSuccess?.classList.remove('hidden');
+    } catch (error) {
+      if (freebieError) {
+        freebieError.textContent =
+          error instanceof Error ? error.message : 'Ocurrió un error al enviar tu solicitud.';
+        freebieError.classList.remove('hidden');
+      }
+    } finally {
+      if (freebieSubmitBtn) freebieSubmitBtn.disabled = false;
+      if (freebieSubmitSpan) freebieSubmitSpan.textContent = 'Recibir link de Canva gratis';
     }
-    freebieSuccess?.classList.remove('hidden');
   });
 </script>

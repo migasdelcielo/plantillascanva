@@ -7,12 +7,47 @@ import CatalogSection from '../components/CatalogSection.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import LeadMagnetBanner from '../components/LeadMagnetBanner.astro';
 import Footer from '../components/Footer.astro';
+
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://aricanvas.com';
+
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: 'AriCanvas',
+      url: siteUrl,
+      logo: `${siteUrl}/favicon.svg`,
+      description:
+        'Estudio editorial independiente de plantillas digitales con ilustraciones originales editables en Canva Gratis.',
+      sameAs: ['https://instagram.com', 'https://tiktok.com', 'https://pinterest.com'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name: 'AriCanvas',
+      inLanguage: 'es',
+      publisher: { '@id': `${siteUrl}/#organization` },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${siteUrl}/?q={search_term_string}#catalogo`,
+        'query-input': 'required name=search_term_string',
+      },
+    },
+  ],
+};
 ---
 
 <Layout
-  title="Estudio Ilustrado — Plantillas Ilustradas Editables en Canva"
+  title="AriCanvas — Plantillas Ilustradas Editables en Canva"
   description="Plantillas digitales con ilustraciones hechas a mano, listas para personalizar en minutos en Canva Gratis. Redes sociales, invitaciones, agendas y kits para emprendedores."
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(homeJsonLd)} />
+  </Fragment>
+
   <Navbar />
 
   <main id="main-content" class="flex-1">

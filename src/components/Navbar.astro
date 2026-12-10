@@ -13,25 +13,22 @@ const howHref = `${homeHref}#como-funciona`;
   class="sticky top-0 z-40 w-full bg-cream/92 backdrop-blur-md border-b border-border transition-colors"
 >
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="flex h-16 sm:h-18 items-center justify-between gap-4">
-      <!-- Brand Typographic Logo -->
+    <div class="flex h-16 sm:h-18 items-center justify-between gap-3">
+      <!-- Brand Typographic Logo: Ari (Serif) + Canvas (Script) -->
       <a
         id="navbar-logo"
         href={homeHref}
-        class="group inline-flex items-center gap-2.5 text-ink focus:outline-none"
-        aria-label="Estudio Ilustrado - Ir al inicio"
+        class="group inline-flex items-center gap-2.5 text-ink focus:outline-none shrink-0"
+        aria-label="AriCanvas - Ir al inicio"
       >
         <span
-          class="flex h-8 w-8 items-center justify-center rounded-lg bg-surface border border-border text-wine transition-transform duration-300 group-hover:-rotate-6"
+          class="flex h-8 w-8 items-center justify-center rounded-lg bg-wine text-cream shadow-2xs transition-transform duration-300 group-hover:-rotate-6"
           aria-hidden="true"
         >
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M6 19C6 12 10.5 7 18 5C16.5 12.5 12.5 16.5 6 19Z" stroke-linejoin="round" />
-            <path d="M4.5 20.5C8.5 16 12.5 11.5 18 5" stroke-linecap="round" />
-          </svg>
+          <span class="font-serif text-sm font-semibold tracking-tight leading-none">AC</span>
         </span>
-        <span class="font-serif text-2xl sm:text-[1.6rem] font-semibold tracking-[-0.02em] leading-none text-ink">
-          Estudio <span class="italic font-medium text-wine">Ilustrado</span>
+        <span class="inline-flex items-baseline leading-none text-ink">
+          <span class="font-serif text-2xl sm:text-[1.7rem] font-semibold tracking-[-0.02em]">Ari</span><span class="font-script text-[1.85rem] sm:text-[2.1rem] font-normal text-wine -ml-0.5 leading-none">Canvas</span>
         </span>
       </a>
 
@@ -73,8 +70,35 @@ const howHref = `${homeHref}#como-funciona`;
         </a>
       </nav>
 
-      <!-- Right Actions: Cart + Mobile Menu Trigger -->
+      <!-- Right Actions: Currency Switcher + Cart + Mobile Menu Trigger -->
       <div class="flex items-center gap-2">
+        <!-- Desktop Currency Selector ARS | USD -->
+        <div
+          id="navbar-currency-switcher"
+          role="group"
+          aria-label="Seleccionar moneda"
+          class="hidden sm:inline-flex items-center rounded-full border border-border bg-surface p-0.5 text-xs font-semibold"
+        >
+          <button
+            id="currency-btn-ars"
+            type="button"
+            data-currency-option="ARS"
+            aria-pressed="false"
+            class="rounded-full px-2.5 py-1 text-muted transition-colors cursor-pointer data-[active=true]:bg-wine data-[active=true]:text-cream"
+          >
+            ARS
+          </button>
+          <button
+            id="currency-btn-usd"
+            type="button"
+            data-currency-option="USD"
+            aria-pressed="false"
+            class="rounded-full px-2.5 py-1 text-muted transition-colors cursor-pointer data-[active=true]:bg-wine data-[active=true]:text-cream"
+          >
+            USD
+          </button>
+        </div>
+
         <button
           id="navbar-cart-btn"
           type="button"
@@ -143,6 +167,30 @@ const howHref = `${homeHref}#como-funciona`;
     id="mobile-menu-panel"
     class="hidden md:hidden border-t border-border bg-cream px-4 pt-3 pb-5 shadow-lg"
   >
+    <div class="mb-3 flex items-center justify-between rounded-xl border border-border bg-surface px-3.5 py-2.5">
+      <span class="text-xs font-semibold uppercase tracking-wider text-muted">Moneda</span>
+      <div role="group" aria-label="Seleccionar moneda en móvil" class="inline-flex rounded-full bg-cream p-0.5 text-xs font-semibold">
+        <button
+          id="mobile-currency-btn-ars"
+          type="button"
+          data-currency-option="ARS"
+          aria-pressed="false"
+          class="rounded-full px-3 py-1 text-muted transition-colors cursor-pointer data-[active=true]:bg-wine data-[active=true]:text-cream"
+        >
+          ARS
+        </button>
+        <button
+          id="mobile-currency-btn-usd"
+          type="button"
+          data-currency-option="USD"
+          aria-pressed="false"
+          class="rounded-full px-3 py-1 text-muted transition-colors cursor-pointer data-[active=true]:bg-wine data-[active=true]:text-cream"
+        >
+          USD
+        </button>
+      </div>
+    </div>
+
     <nav aria-label="Navegación móvil" class="flex flex-col gap-1">
       <a
         id="mobile-link-catalogo"
@@ -185,6 +233,7 @@ const howHref = `${homeHref}#como-funciona`;
 
 <script>
   import { getCartSummary, openCartDrawer, type CartUpdatedDetail } from '../scripts/cart';
+  import { applyCurrencyToDom, getCurrency, setCurrency, type Currency } from '../scripts/currency';
 
   const menuBtn = document.getElementById('mobile-menu-btn');
   const menuPanel = document.getElementById('mobile-menu-panel');
@@ -193,6 +242,17 @@ const howHref = `${homeHref}#como-funciona`;
   const cartBtn = document.getElementById('navbar-cart-btn');
   const cartCountBadge = document.getElementById('cart-count');
 
+  // Moneda ARS / USD
+  applyCurrencyToDom(getCurrency());
+  document.querySelectorAll<HTMLButtonElement>('[data-currency-option]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.currencyOption as Currency | undefined;
+      if (target === 'ARS' || target === 'USD') {
+        setCurrency(target);
+      }
+    });
+  });
+
   function updateBadge(count: number) {
     if (!cartCountBadge) return;
     cartCountBadge.textContent = String(count);
@@ -200,7 +260,6 @@ const howHref = `${homeHref}#como-funciona`;
     setTimeout(() => cartCountBadge.classList.remove('scale-110'), 180);
   }
 
-  // Hydrate initial cart badge from localStorage across Home and Product Detail pages
   updateBadge(getCartSummary().count);
 
   window.addEventListener('cart:updated', ((event: CustomEvent<CartUpdatedDetail>) => {
@@ -231,8 +290,6 @@ const howHref = `${homeHref}#como-funciona`;
     }
   });
 
-  // If already on the Home page (#catalogo exists), intercept filter links cleanly without reload;
-  // otherwise let the browser navigate naturally to /?filter=...#catalogo.
   document.querySelectorAll<HTMLAnchorElement>('[data-nav-filter]').forEach((link) => {
     link.addEventListener('click', (event) => {
       const catalogSection = document.getElementById('catalogo');
@@ -241,7 +298,7 @@ const howHref = `${homeHref}#como-funciona`;
       if (catalogSection && targetFilter) {
         event.preventDefault();
         window.dispatchEvent(
-          new CustomEvent('estudio:select-filter', { detail: { filter: targetFilter } })
+          new CustomEvent('aricanvas:select-filter', { detail: { filter: targetFilter } })
         );
         catalogSection.scrollIntoView({ behavior: 'smooth' });
       }
